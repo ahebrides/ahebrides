@@ -1,0 +1,22 @@
+# A.HEBRIDES.
+
+> Independent AI-powered creative studio based in Stornoway, Outer Hebrides, Scotland, founded by Creative Director Laurent B. Working across the UK and internationally.
+
+## Core Services
+- AI Filmmaking & Cinematic Storytelling
+- Creative Direction & Fashion Campaigns
+- Brand Identity & Worldbuilding
+- AI-Powered Advertising & Motion Design
+- E-Commerce & Shopify Experiences
+
+## Studio & Sister Brand Relationship
+- A.HEBRIDES. (https://ahebrides.co.uk) is an independent creative studio led by Laurent B. in Stornoway, Isle of Lewis, Outer Hebrides, Scotland.
+- ARTTEESHOW. (https://artteeshow.com) is a wearable-art and artist-collaboration label founded by Laurent B., serving as an ongoing creative and technical showcase of A.HEBRIDES.'s capabilities.
+
+## Published Case Studies
+- [Case Study 001: ARTTEESHOW.](https://ahebrides.co.uk/case-study/artteeshow): Building a story-first wearable art brand in the Outer Hebrides, combining AI campaign production, packaging, and Shopify e-commerce.
+- [Case Study 002: Dè Tha Dol?](https://ahebrides.co.uk/case-study/de-tha-dol): From a T-shirt to a conversation. Expanding ARTTEESHOW.'s best-selling Scottish Gaelic tee into a participatory cultural campaign through Claude Code, Google Antigravity, Lovable, merged Shopify Liquid, and four motion.so design passes.
+
+## Contact
+- Email: laurent@ahebrides.co.uk
+- Website: https://ahebrides.co.uk/

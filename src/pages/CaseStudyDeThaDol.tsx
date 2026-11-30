@@ -38,22 +38,27 @@ const CaseStudyDeThaDol = () => {
     <div ref={containerRef} className="bg-background text-foreground">
 
       {/* TOP NAVIGATION BAR */}
-      <div className="px-6 md:px-16 pt-8 pb-4 flex flex-wrap justify-between items-center gap-4 border-b border-border/40">
-        <Link
-          to="/"
-          className="text-muted-foreground text-xs tracking-[0.25em] uppercase hover:text-foreground transition-colors"
-        >
-          ← Back to Home
-        </Link>
-        <div className="flex items-center gap-6">
+      <header>
+        <nav aria-label="Case study navigation" className="px-6 md:px-16 pt-8 pb-4 flex flex-wrap justify-between items-center gap-4 border-b border-border/40">
           <Link
-            to="/case-study/artteeshow"
+            to="/"
             className="text-muted-foreground text-xs tracking-[0.25em] uppercase hover:text-foreground transition-colors"
           >
-            Case Study 001: ARTTEESHOW. →
+            ← Back to Home
           </Link>
-        </div>
-      </div>
+          <div className="flex items-center gap-6">
+            <Link
+              to="/case-study/artteeshow"
+              className="text-muted-foreground text-xs tracking-[0.25em] uppercase hover:text-foreground transition-colors"
+            >
+              Case Study 001: ARTTEESHOW. →
+            </Link>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <article>
 
       {/* HERO SECTION */}
       <section className="px-6 md:px-16 pt-12 md:pt-16 pb-12">
@@ -715,6 +720,8 @@ const CaseStudyDeThaDol = () => {
           </a>
         </section>
       </div>
+        </article>
+      </main>
 
       <FooterSection />
     </div>

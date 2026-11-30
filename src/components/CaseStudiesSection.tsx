@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import arttee1 from "@/assets/artteeshow-1.jpeg";
 import arttee2 from "@/assets/artteeshow-2.jpg";
 import arttee3 from "@/assets/artteeshow-3.jpg";
@@ -7,7 +8,7 @@ import dtdFlatlay from "@/assets/dtd/product-flatlay.jpg";
 
 const CaseStudiesSection = () => {
   return (
-    <section className="bg-background px-6 md:px-16 py-24 md:py-32">
+    <section id="work" className="bg-background px-6 md:px-16 py-24 md:py-32">
       <div className="max-w-6xl mx-auto">
         <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-16 md:mb-24">
           THE WORK.
@@ -31,9 +32,13 @@ const CaseStudiesSection = () => {
             <img src={arttee3} alt="ARTTEESHOW. campaign, flat lay" className="w-full aspect-[3/4] object-cover" loading="lazy" />
           </div>
 
-          <a href="/case-study/artteeshow" className="text-accent text-sm tracking-widest uppercase hover:text-accent/80 transition-colors">
+          <Link
+            to="/case-study/artteeshow"
+            aria-label="Read full case study 001: ARTTEESHOW."
+            className="text-accent text-sm tracking-widest uppercase hover:text-accent/80 transition-colors"
+          >
             Full case study →
-          </a>
+          </Link>
         </div>
 
         {/* Case Study 002 */}
@@ -59,9 +64,13 @@ const CaseStudiesSection = () => {
             <img src={dtdFlatlay} alt="Dè Tha Dol? 260GSM remaster flatlay set in Harris" className="w-full aspect-[3/4] object-cover" loading="lazy" />
           </div>
 
-          <a href="/case-study/de-tha-dol" className="text-accent text-sm tracking-widest uppercase hover:text-accent/80 transition-colors">
+          <Link
+            to="/case-study/de-tha-dol"
+            aria-label="Read full case study 002: Dè Tha Dol?"
+            className="text-accent text-sm tracking-widest uppercase hover:text-accent/80 transition-colors"
+          >
             Full case study →
-          </a>
+          </Link>
         </div>
       </div>
     </section>

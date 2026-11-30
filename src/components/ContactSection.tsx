@@ -72,19 +72,19 @@ const ContactSection = () => {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
-            <input type="text" placeholder="Name" required className={inputClasses} value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
-            <input type="email" placeholder="Email" required className={inputClasses} value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
+            <input type="text" placeholder="Name" aria-label="Name" required className={inputClasses} value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
+            <input type="email" placeholder="Email" aria-label="Email" required className={inputClasses} value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
           </div>
-          <input type="text" placeholder="Company / Brand" className={inputClasses} value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} />
+          <input type="text" placeholder="Company / Brand" aria-label="Company or Brand" className={inputClasses} value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} />
           <div className="grid md:grid-cols-2 gap-6">
-            <select required className={selectClasses} value={formData.projectType} onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}>
+            <select aria-label="Project Type" required className={selectClasses} value={formData.projectType} onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}>
               <option value="" disabled>Project Type</option>
               <option value="Campaign">Campaign</option>
               <option value="Brand Identity">Brand Identity</option>
               <option value="Content">Content</option>
               <option value="Other">Other</option>
             </select>
-            <select required className={selectClasses} value={formData.budget} onChange={(e) => setFormData({ ...formData, budget: e.target.value })}>
+            <select aria-label="Budget Range" required className={selectClasses} value={formData.budget} onChange={(e) => setFormData({ ...formData, budget: e.target.value })}>
               <option value="" disabled>Budget Range</option>
               <option value="Under £500">Under £500</option>
               <option value="£500-£2k">£500–£2k</option>
@@ -93,7 +93,7 @@ const ContactSection = () => {
               <option value="Let's discuss">Let's discuss</option>
             </select>
           </div>
-          <textarea placeholder="Tell us about your project" rows={5} required className={`${inputClasses} resize-none`} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} />
+          <textarea placeholder="Tell us about your project" aria-label="Tell us about your project" rows={5} required className={`${inputClasses} resize-none`} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} />
           <button
             type="submit"
             disabled={isSubmitting}
