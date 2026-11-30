@@ -16,13 +16,13 @@ describe("SEO, Prerendering & Crawlability", () => {
 
   it("generates prerendered HTML for all indexable routes and 404", () => {
     expect(fs.existsSync(path.join(distDir, "index.html"))).toBe(true);
-    expect(fs.existsSync(path.join(distDir, "case-study/artteeshow/index.html"))).toBe(true);
-    expect(fs.existsSync(path.join(distDir, "case-study/de-tha-dol/index.html"))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, "case-study/artteeshow.html"))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, "case-study/de-tha-dol.html"))).toBe(true);
     expect(fs.existsSync(path.join(distDir, "404.html"))).toBe(true);
   });
 
   it("exposes full semantic HTML and metadata for /case-study/de-tha-dol without JS", () => {
-    const html = fs.readFileSync(path.join(distDir, "case-study/de-tha-dol/index.html"), "utf-8");
+    const html = fs.readFileSync(path.join(distDir, "case-study/de-tha-dol.html"), "utf-8");
     const meta = getRouteSeoMeta("/case-study/de-tha-dol");
 
     expect(html).toContain(`<title>${meta.title.replace(/&/g, "&amp;")}</title>`);
@@ -39,7 +39,7 @@ describe("SEO, Prerendering & Crawlability", () => {
   });
 
   it("exposes full semantic HTML and metadata for /case-study/artteeshow without JS", () => {
-    const html = fs.readFileSync(path.join(distDir, "case-study/artteeshow/index.html"), "utf-8");
+    const html = fs.readFileSync(path.join(distDir, "case-study/artteeshow.html"), "utf-8");
     const meta = getRouteSeoMeta("/case-study/artteeshow");
 
     expect(html).toContain(`<title>${meta.title.replace(/&/g, "&amp;")}</title>`);

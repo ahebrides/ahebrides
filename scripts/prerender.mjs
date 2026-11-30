@@ -96,7 +96,7 @@ for (const route of ROUTE_SEO_LIST) {
   const outFile =
     route.path === "/"
       ? path.join(distDir, "index.html")
-      : path.join(distDir, route.path.replace(/^\//, ""), "index.html");
+      : path.join(distDir, `${route.path.replace(/^\//, "")}.html`);
   writeRouteHtml(route.path, outFile);
 }
 
