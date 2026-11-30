@@ -8,7 +8,6 @@ import productFlatlay from "@/assets/dtd/product-flatlay.jpg";
 import modelTee from "@/assets/dtd/model-tee.jpg";
 import modelReel from "@/assets/dtd/model-reel.jpg";
 import plateWall from "@/assets/dtd/plate-wall.jpg";
-import plateRoad from "@/assets/dtd/plate-road.jpg";
 import hangTag from "@/assets/dtd/hang-tag.png";
 import protoAntigravity from "@/assets/dtd/proto-antigravity.jpg";
 import protoIteration from "@/assets/dtd/proto-iteration.jpg";
@@ -16,6 +15,9 @@ import remasterLive from "@/assets/dtd/remaster-live.jpg";
 import motionWorkflow from "@/assets/dtd/motion-workflow.jpg";
 import motionPassTypography from "@/assets/dtd/motion-pass-typography.jpg";
 import motionPassScale from "@/assets/dtd/motion-pass-scale.jpg";
+import filmCover from "@/assets/dtd/film-cover.jpg";
+import filmStillKitchen from "@/assets/dtd/film-still-kitchen.jpg";
+import filmStillRoad from "@/assets/dtd/film-still-road.jpg";
 
 const CaseStudyDeThaDol = () => {
   const containerRef = useFadeIn();
@@ -79,7 +81,7 @@ const CaseStudyDeThaDol = () => {
           </p>
           <p className="text-foreground/70 font-light text-lg md:text-xl max-w-3xl leading-relaxed">
             How ARTTEESHOW.'s best-selling design was expanded into a participatory cultural campaign.
-            Directed through three AI development experiments, four motion passes, and an ongoing community documentary.
+            Directed through three AI development experiments, four motion passes, and a community documentary.
           </p>
         </div>
       </section>
@@ -285,8 +287,8 @@ const CaseStudyDeThaDol = () => {
                 <div>
                   <img
                     src={protoAntigravity}
-                    alt="Antigravity Liquid prototype early build"
-                    className="w-full aspect-[4/3] object-cover border border-border"
+                    alt="Claude Build Pass 1: Antigravity native Liquid schema and video scrim prototype"
+                    className="w-full aspect-[16/10] object-cover object-top border border-border"
                     loading="lazy"
                   />
                   <p className="text-xs font-mono text-muted-foreground/70 mt-2">
@@ -296,8 +298,8 @@ const CaseStudyDeThaDol = () => {
                 <div>
                   <img
                     src={protoIteration}
-                    alt="Refined prototype iteration incorporating Claude structure"
-                    className="w-full aspect-[4/3] object-cover border border-border"
+                    alt="Build Pass 2: Merged revision incorporating Claude modular styling with Shopify Liquid"
+                    className="w-full aspect-[16/10] object-cover object-top border border-border"
                     loading="lazy"
                   />
                   <p className="text-xs font-mono text-muted-foreground/70 mt-2">
@@ -371,8 +373,8 @@ const CaseStudyDeThaDol = () => {
             <div className="border border-border">
               <img
                 src={remasterLive}
-                alt="Dè Tha Dol? live Shopify store release banner"
-                className="w-full aspect-[16/10] object-cover"
+                alt="Dè Tha Dol? 260GSM heavyweight tee campaign photograph on the Isle of Harris"
+                className="w-full aspect-[16/9] object-cover object-center"
                 loading="lazy"
               />
               <div className="bg-background p-6 flex flex-wrap justify-between items-center gap-4 text-xs font-mono text-muted-foreground border-t border-border">
@@ -406,12 +408,12 @@ const CaseStudyDeThaDol = () => {
               <div>
                 <img
                   src={motionWorkflow}
-                  alt="Motion.so GPT Astra design workflow interface"
-                  className="w-full aspect-[4/3] object-cover border border-border"
+                  alt="Motion.so Version 1 prompt and layout reference interface"
+                  className="w-full aspect-[16/10] object-cover object-top border border-border"
                   loading="lazy"
                 />
                 <p className="text-xs font-mono text-muted-foreground/70 mt-2">
-                  18 September 2026: Prompting motion.so through structured GPT design blocks
+                  18 September 2026: Prompting motion.so through structured design blocks (Version 1)
                 </p>
               </div>
 
@@ -456,8 +458,8 @@ const CaseStudyDeThaDol = () => {
               <div>
                 <img
                   src={motionPassTypography}
-                  alt="Motion Pass typography alignment"
-                  className="w-full aspect-[16/10] object-cover border border-border"
+                  alt="Motion.so Version 3 typography pull-out and refinement pass"
+                  className="w-full aspect-[16/10] object-cover object-top border border-border"
                   loading="lazy"
                 />
                 <p className="text-xs font-mono text-muted-foreground/70 mt-2">
@@ -467,8 +469,8 @@ const CaseStudyDeThaDol = () => {
               <div>
                 <img
                   src={motionPassScale}
-                  alt="Motion Pass scale and logo placement"
-                  className="w-full aspect-[16/10] object-cover border border-border"
+                  alt="Motion.so Version 4 final pass type blocks and continuity"
+                  className="w-full aspect-[16/10] object-cover object-top border border-border"
                   loading="lazy"
                 />
                 <p className="text-xs font-mono text-muted-foreground/70 mt-2">
@@ -480,7 +482,7 @@ const CaseStudyDeThaDol = () => {
         </section>
       </div>
 
-      {/* 6. THE FILM (WORK IN PROGRESS) */}
+      {/* 6. THE FILM */}
       <div className="fade-in-section">
         <section className="bg-secondary px-6 md:px-16 py-24 md:py-32">
           <div className="max-w-6xl mx-auto">
@@ -489,15 +491,14 @@ const CaseStudyDeThaDol = () => {
                 06 · The Film
               </p>
               <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-6">
-                COMMUNITY DOCUMENTARY.<br />PRODUCTION IN PROGRESS.
+                COMMUNITY DOCUMENTARY.
               </h2>
               <p className="text-foreground/70 font-light text-lg leading-relaxed">
-                The Dè Tha Dol? community film is currently in active production.
-                Conceived as a 34-second vertical documentary (9:16), it weaves together genuine contributor voice recordings with authentic island landscapes and AI-created characters.
+                Conceived as a 34-second vertical documentary (9:16), the Dè Tha Dol? community film weaves together genuine contributor voice recordings with authentic island landscapes and AI-created characters.
               </p>
             </div>
 
-            {/* FILM PRODUCTION PACK & TRANSPARENCY NOTICE */}
+            {/* FILM RELEASE & TRANSPARENCY NOTICE */}
             <div className="grid md:grid-cols-2 gap-16 items-start mb-16">
               <div className="space-y-6 text-foreground/70 font-light leading-relaxed">
                 <div className="border-l-2 border-accent pl-6 py-1">
@@ -516,44 +517,59 @@ const CaseStudyDeThaDol = () => {
                 </p>
               </div>
 
-              {/* FILM CONTAINER RESERVED FOR FINAL EMBED */}
-              <div className="bg-background border border-border p-8 flex flex-col justify-between aspect-video md:aspect-[16/10]">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-xs font-mono uppercase tracking-widest text-accent">Production Reel</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 border border-accent/40 text-accent">In Progress</span>
+              {/* FILM CONTAINER LINKING TO INSTAGRAM REEL */}
+              <div className="bg-background border border-border p-6 md:p-8 flex flex-col justify-between gap-6">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono uppercase tracking-widest text-accent">Community Short Film</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 border border-accent/40 text-accent">Out Now</span>
+                </div>
+
+                <a
+                  href="https://www.instagram.com/art_tee_show/reel/DfsUyaBovHb/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block w-full max-w-[280px] mx-auto aspect-[9/16] overflow-hidden border border-border"
+                >
+                  <img
+                    src={filmCover}
+                    alt="ARTTEESHOW. Presents The Community Short Film"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-background/90 text-foreground border border-border text-xs font-mono uppercase tracking-wider">
+                      <span>Watch Reel</span>
+                      <span>↗</span>
+                    </span>
                   </div>
-                  <h3 className="heading-display text-2xl mb-3">DÈ THA DOL?</h3>
-                  <p className="text-xs font-mono text-muted-foreground">34 Seconds · 9:16 Timeline · Stornoway, Isle of Lewis</p>
-                </div>
+                </a>
 
-                <div className="border border-dashed border-border p-6 text-center my-6">
-                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1">
-                    Film Embed Slot
-                  </p>
-                  <p className="text-xs text-foreground/50 font-light">
-                    This section will host the finished vertical documentary upon official release.
-                  </p>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/60 text-[11px] font-mono text-muted-foreground">
+                  <span>34 Seconds · 9:16 Timeline · Stornoway, Isle of Lewis</span>
+                  <a
+                    href="https://www.instagram.com/art_tee_show/reel/DfsUyaBovHb/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent hover:text-accent/80 transition-colors"
+                  >
+                    Watch on Instagram ↗
+                  </a>
                 </div>
-
-                <p className="text-[11px] font-mono text-muted-foreground/60">
-                  Status: Scene assembly & contributor audio mastering
-                </p>
               </div>
             </div>
 
-            {/* PRODUCTION PACK SHOT REFERENCE */}
-            <div className="grid grid-cols-2 gap-4">
+            {/* FILM SCENE STILLS */}
+            <div className="grid md:grid-cols-2 gap-4">
               <img
-                src={plateRoad}
-                alt="Single-track Hebridean moorland road scene reference"
-                className="w-full aspect-[16/10] object-cover border border-border"
+                src={filmStillKitchen}
+                alt="Woman in purple Dè Tha Dol? tee at a Hebridean kitchen table"
+                className="w-full aspect-[16/10] object-cover object-[50%_42%] border border-border"
                 loading="lazy"
               />
               <img
-                src={modelReel}
-                alt="Vertical portrait shot composition reference"
-                className="w-full aspect-[16/10] object-cover border border-border"
+                src={filmStillRoad}
+                alt="Man in brown Dè Tha Dol? tee on a single-track Hebridean moorland road"
+                className="w-full aspect-[16/10] object-cover object-[50%_22%] border border-border"
                 loading="lazy"
               />
             </div>

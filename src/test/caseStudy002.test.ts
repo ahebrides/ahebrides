@@ -37,8 +37,9 @@ describe("Case Study 002: Dè Tha Dol?", () => {
     expect(caseStudyContent).toContain("LOVABLE");
   });
 
-  it("accurately discloses the film production status as work in progress", () => {
-    expect(caseStudyContent).toContain("PRODUCTION IN PROGRESS");
+  it("accurately discloses the film release status and Instagram reel link", () => {
+    expect(caseStudyContent).not.toContain("PRODUCTION IN PROGRESS");
+    expect(caseStudyContent).toContain("https://www.instagram.com/art_tee_show/reel/DfsUyaBovHb/");
     expect(caseStudyContent).toContain("Transparent Creative Disclosure");
   });
 });
