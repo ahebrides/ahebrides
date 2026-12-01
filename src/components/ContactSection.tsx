@@ -1,5 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+
+/**
+ * Project-specific CTAs link here as /?interest=<key>#contact so the visitor's
+ * area of interest is preselected. Read after mount to keep hydration stable.
+ */
+const INTEREST_TO_PROJECT_TYPE: Record<string, string> = {
+  campaign: "Campaign",
+  collection: "Collection Campaign",
+  film: "Film / Motion",
+  web: "Website / E-commerce",
+  ai: "AI Solutions",
+};
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -11,6 +23,17 @@ const ContactSection = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [enquirySource, setEnquirySource] = useState("");
+
+  useEffect(() => {
+    const interest = new URLSearchParams(window.location.search).get("interest");
+    if (!interest) return;
+    setEnquirySource(interest);
+    const projectType = INTEREST_TO_PROJECT_TYPE[interest];
+    if (projectType) {
+      setFormData((prev) => (prev.projectType ? prev : { ...prev, projectType }));
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,6 +52,7 @@ const ContactSection = () => {
           projectType: formData.projectType,
           budget: formData.budget,
           message: formData.message,
+          enquirySource: enquirySource || "direct",
           from_name: "A. HEBRIDES Website",
         }),
       });
@@ -80,7 +104,11 @@ const ContactSection = () => {
             <select aria-label="Project Type" required className={selectClasses} value={formData.projectType} onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}>
               <option value="" disabled>Project Type</option>
               <option value="Campaign">Campaign</option>
+              <option value="Collection Campaign">Collection Campaign</option>
+              <option value="Film / Motion">Film / Motion</option>
               <option value="Brand Identity">Brand Identity</option>
+              <option value="Website / E-commerce">Website / E-commerce</option>
+              <option value="AI Solutions">AI Solutions</option>
               <option value="Content">Content</option>
               <option value="Other">Other</option>
             </select>

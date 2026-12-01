@@ -1,10 +1,20 @@
+import { Link } from "react-router-dom";
 import ahebridesLogo from "@/assets/ahebrides-logo.png";
+
+const EXPLORE_LINKS = [
+  { label: "About", to: "/about" },
+  { label: "Portfolio", to: "/portfolio" },
+  { label: "Case Study 001: ARTTEESHOW.", to: "/case-study/artteeshow" },
+  { label: "Case Study 002: Dè Tha Dol?", to: "/case-study/de-tha-dol" },
+  { label: "Services", to: "/#services" },
+  { label: "Start a project", to: "/#contact" },
+];
 
 const FooterSection = () => {
   return (
     <footer className="bg-secondary px-6 md:px-16 pt-16 pb-0">
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-12 pb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12">
           {/* Column 1 */}
           <div className="flex items-start gap-4">
             <img src={ahebridesLogo} alt="A. HEBRIDES logo" className="w-12 h-12" />
@@ -15,6 +25,20 @@ const FooterSection = () => {
               </p>
             </div>
           </div>
+
+          {/* Explore */}
+          <nav aria-label="Footer navigation">
+            <p className="text-muted-foreground text-xs tracking-[0.2em] uppercase mb-4">Explore</p>
+            <ul className="space-y-2">
+              {EXPLORE_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="text-muted-foreground text-sm hover:text-foreground transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Column 2 */}
           <div>

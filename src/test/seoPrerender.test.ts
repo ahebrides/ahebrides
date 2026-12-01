@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { ROUTE_SEO_LIST, getRouteSeoMeta } from "../lib/seo";
+import { PORTFOLIO_PROJECTS, PUBLISHED_PROJECTS } from "../data/portfolio";
 
 const distDir = path.resolve(__dirname, "../../dist");
 
@@ -18,6 +19,8 @@ describe("SEO, Prerendering & Crawlability", () => {
     expect(fs.existsSync(path.join(distDir, "index.html"))).toBe(true);
     expect(fs.existsSync(path.join(distDir, "case-study/artteeshow.html"))).toBe(true);
     expect(fs.existsSync(path.join(distDir, "case-study/de-tha-dol.html"))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, "about.html"))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, "portfolio.html"))).toBe(true);
     expect(fs.existsSync(path.join(distDir, "404.html"))).toBe(true);
   });
 
@@ -49,6 +52,69 @@ describe("SEO, Prerendering & Crawlability", () => {
     expect(html).toContain('href="/case-study/de-tha-dol"');
   });
 
+  it("exposes the full founder story and Person entity for /about without JS", () => {
+    const html = fs.readFileSync(path.join(distDir, "about.html"), "utf-8");
+    const meta = getRouteSeoMeta("/about");
+
+    expect(html).toContain(`<title>${meta.title.replace(/&/g, "&amp;")}</title>`);
+    expect(html).toContain('<link rel="canonical" href="https://ahebrides.co.uk/about" />');
+    expect(html).toContain('<meta property="og:image" content="https://ahebrides.co.uk/og/about.jpg" />');
+    expect(html).toContain("A different kind of creative journey.");
+    expect(html).toContain("Twenty-five years on the other side of the counter.");
+    expect(html).toContain("Curiosity came before the technology.");
+    expect(html).toContain("Brekky Backpack");
+    expect(html).toContain("Art you can wear.");
+    expect(html).toContain("From creative experiments to practical solutions.");
+    expect(html).toContain("Stories worth telling.");
+    expect(html).toContain("Status: In development");
+    expect(html).toContain("LET&#x27;S BUILD SOMETHING.");
+    expect(html).toContain('href="/portfolio"');
+    expect(html).toContain('href="/#contact"');
+    expect(html).toContain('"@type":"AboutPage"');
+    expect(html).toContain('"@type":"Person"');
+    expect(html).not.toMatch(/podcast|NFT|Web3/i);
+  });
+
+  it("exposes every published portfolio project for /portfolio without JS", () => {
+    const html = fs.readFileSync(path.join(distDir, "portfolio.html"), "utf-8");
+    const meta = getRouteSeoMeta("/portfolio");
+
+    expect(html).toContain(`<title>${meta.title.replace(/&/g, "&amp;")}</title>`);
+    expect(html).toContain('<link rel="canonical" href="https://ahebrides.co.uk/portfolio" />');
+    expect(html).toContain("Ideas made visible.");
+    for (const project of PUBLISHED_PROJECTS) {
+      expect(html).toContain(`id="${project.slug}"`);
+    }
+    // Filtering is client-only: nothing is hidden in the server render.
+    expect(html).not.toMatch(/<(section|article)[^>]*\shidden=""/);
+    expect(html).toContain("Kazuhiro Miyagawa");
+    expect(html).toContain('href="/case-study/de-tha-dol"');
+    expect(html).toContain('href="https://www.instagram.com/art_tee_show/reel/DfsUyaBovHb/"');
+    expect(html).toContain('href="/?interest=collection#contact"');
+    expect(html).toContain("Your business. Your story. A different way to tell it.");
+    expect(html).toContain('"@type":"CollectionPage"');
+    expect(html).toContain('"@type":"VideoObject"');
+  });
+
+  it("never publishes unreleased or asset-less projects", () => {
+    const html = fs.readFileSync(path.join(distDir, "portfolio.html"), "utf-8");
+    for (const project of PORTFOLIO_PROJECTS.filter((p) => !p.published)) {
+      expect(html).not.toContain(`id="${project.slug}"`);
+    }
+    expect(html).not.toContain("case-study/ailleurs");
+    expect(html).not.toContain("case-study-003");
+  });
+
+  it("references only public media files that exist", () => {
+    for (const route of ROUTE_SEO_LIST) {
+      const urls = JSON.stringify(route.jsonLd).match(/https:\/\/ahebrides\.co\.uk\/(og|media)\/[^"]+/g) ?? [];
+      for (const url of [...urls, route.ogImage]) {
+        const rel = url.replace("https://ahebrides.co.uk/", "");
+        expect(fs.existsSync(path.join(distDir, rel)), rel).toBe(true);
+      }
+    }
+  });
+
   it("marks 404.html as noindex, nofollow", () => {
     const html = fs.readFileSync(path.join(distDir, "404.html"), "utf-8");
     expect(html).toContain('<meta name="robots" content="noindex, nofollow" />');
@@ -60,6 +126,12 @@ describe("SEO, Prerendering & Crawlability", () => {
     for (const route of ROUTE_SEO_LIST) {
       expect(sitemap).toContain(`<loc>${route.canonical}</loc>`);
     }
+  });
+
+  it("lists the new public pages in llms.txt", () => {
+    const llms = fs.readFileSync(path.join(distDir, "llms.txt"), "utf-8");
+    expect(llms).toContain("https://ahebrides.co.uk/about");
+    expect(llms).toContain("https://ahebrides.co.uk/portfolio");
   });
 
   it("ships robots.txt with selective AI crawler policy and sitemap reference", () => {

@@ -13,6 +13,19 @@
 - A.HEBRIDES. (https://ahebrides.co.uk) is an independent creative studio led by Laurent B. in Stornoway, Isle of Lewis, Outer Hebrides, Scotland.
 - ARTTEESHOW. (https://artteeshow.com) is a wearable-art and artist-collaboration label founded by Laurent B., serving as an ongoing creative and technical showcase of A.HEBRIDES.'s capabilities.
 
+## About the Founder
+- [About Laurent B.](https://ahebrides.co.uk/about): First-party biography. Laurent B. is a French-born creative director, AI filmmaker and independent entrepreneur based in Stornoway, Outer Hebrides, Scotland. He has lived in the UK for around 15 years and spent around 25 years in hospitality, including management, before founding ARTTEESHOW. and A.HEBRIDES.
+- Earlier independent projects: DCMarvelFr (an early creative project) and Brekky Backpack (a travel and backpacking project, not a podcast).
+- Laurent B. and A.HEBRIDES. have no association with podcasts, NFTs or Web3 ventures.
+- Original cinematic projects in development (not released): THE COUNTER. and NPCs.
+
+## Portfolio
+- [Selected Works](https://ahebrides.co.uk/portfolio): Films, fashion campaigns, editorial imagery and original projects.
+- [Heavy Duty Remaster](https://ahebrides.co.uk/portfolio#heavy-duty-remaster): ARTTEESHOW. collection campaign and fashion editorial.
+- [Ōsaka Six](https://ahebrides.co.uk/portfolio#osaka-six): ARTTEESHOW. collection featuring original artwork by Kazuhiro Miyagawa.
+- [Dè Tha Dol?](https://ahebrides.co.uk/portfolio#de-tha-dol): Gaelic community campaign and 34-second community film.
+- [THE COUNTER.](https://ahebrides.co.uk/portfolio#the-counter) and [NPCs.](https://ahebrides.co.uk/portfolio#npcs): original cinematic projects, in development.
+
 ## Published Case Studies
 - [Case Study 001: ARTTEESHOW.](https://ahebrides.co.uk/case-study/artteeshow): Building a story-first wearable art brand in the Outer Hebrides, combining AI campaign production, packaging, and Shopify e-commerce.
 - [Case Study 002: Dè Tha Dol?](https://ahebrides.co.uk/case-study/de-tha-dol): From a T-shirt to a conversation. Expanding ARTTEESHOW.'s best-selling Scottish Gaelic tee into a participatory cultural campaign through Claude Code, Google Antigravity, Lovable, merged Shopify Liquid, and four motion.so design passes.

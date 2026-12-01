@@ -4,13 +4,17 @@ export interface RouteSeoMeta {
   description: string;
   canonical: string;
   robots: string;
-  ogType: "website" | "article";
+  ogType: "website" | "article" | "profile";
   ogImage: string;
   ogImageAlt: string;
   jsonLd: Record<string, unknown>;
 }
 
+import { PUBLISHED_PROJECTS, STATUS_LABEL } from "@/data/portfolio";
+
 export const SITE_URL = "https://ahebrides.co.uk";
+
+const PERSON_ID = `${SITE_URL}/about#laurent`;
 
 const ORGANIZATION_SCHEMA = {
   "@type": "ProfessionalService",
@@ -24,8 +28,10 @@ const ORGANIZATION_SCHEMA = {
     "Independent AI-powered creative studio based in Stornoway, Outer Hebrides, Scotland, specialising in AI filmmaking, creative direction, fashion campaigns, brand identity, and Shopify experiences.",
   founder: {
     "@type": "Person",
+    "@id": PERSON_ID,
     name: "Laurent B.",
     jobTitle: "Creative Director",
+    url: `${SITE_URL}/about`,
   },
   address: {
     "@type": "PostalAddress",
@@ -60,6 +66,181 @@ const ORGANIZATION_SCHEMA = {
     url: "https://artteeshow.com",
     description:
       "Wearable-art and artist-collaboration label founded by Laurent B. in the Outer Hebrides, serving as an ongoing creative laboratory for A.HEBRIDES.",
+  },
+};
+
+/**
+ * First-party entity profile for Laurent B. Only confirmed, publicly appropriate
+ * facts: no birth date, no residential address, no unverified credentials.
+ * Brand social accounts (Instagram, X) belong to ARTTEESHOW., not to the person.
+ */
+const PERSON_SCHEMA = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: "Laurent B.",
+  givenName: "Laurent",
+  jobTitle: "Founder & Creative Director",
+  description:
+    "French-born creative director, AI filmmaker and independent entrepreneur based in Stornoway, Outer Hebrides, Scotland. Founder of A.HEBRIDES. and ARTTEESHOW., after around 25 years in hospitality, including management.",
+  url: `${SITE_URL}/about`,
+  image: `${SITE_URL}/media/laurent-b-portrait.jpg`,
+  birthPlace: { "@type": "Country", name: "France" },
+  homeLocation: {
+    "@type": "Place",
+    name: "Stornoway, Isle of Lewis, Outer Hebrides, Scotland",
+  },
+  worksFor: { "@id": `${SITE_URL}/#organization` },
+  founder: [
+    { "@id": `${SITE_URL}/#organization` },
+    { "@id": "https://artteeshow.com/#organization" },
+  ],
+  knowsAbout: [
+    "Creative Direction",
+    "AI Filmmaking",
+    "Cinematic Advertising",
+    "Fashion Campaign Production",
+    "Brand Development",
+    "Shopify E-Commerce",
+    "Hospitality Management",
+  ],
+  sameAs: ["https://www.linkedin.com/in/laurent-artteeshow/"],
+};
+
+const ARTTEESHOW_ORG = {
+  "@type": "Organization",
+  "@id": "https://artteeshow.com/#organization",
+  name: "ARTTEESHOW.",
+  url: "https://artteeshow.com",
+  founder: { "@id": PERSON_ID },
+  sameAs: ["https://instagram.com/art_tee_show", "https://x.com/artteeshow"],
+};
+
+function projectCreativeWork(project: (typeof PUBLISHED_PROJECTS)[number]) {
+  const url = `${SITE_URL}/portfolio#${project.slug}`;
+  const artists = (project.credits ?? []).filter((c) => c.role === "Original artwork");
+  const work: Record<string, unknown> = {
+    "@type": "CreativeWork",
+    "@id": url,
+    name: project.title,
+    url,
+    description: project.intro,
+    genre: project.discipline.split(" · "),
+    creativeWorkStatus: STATUS_LABEL[project.status],
+    creator: { "@id": `${SITE_URL}/#organization` },
+    director: { "@id": PERSON_ID },
+  };
+  if (project.context?.startsWith("ARTTEESHOW.")) {
+    work.sourceOrganization = { "@id": "https://artteeshow.com/#organization" };
+  }
+  if (artists.length) {
+    work.contributor = artists.map((a) => ({
+      "@type": "Person",
+      name: a.name,
+      ...(a.url ? { url: a.url } : {}),
+      roleName: "Original artwork",
+    }));
+  }
+  if (project.heroImage?.publicPath) {
+    work.image = `${SITE_URL}${project.heroImage.publicPath}`;
+  }
+  if (project.caseStudy) {
+    work.subjectOf = { "@type": "Article", url: `${SITE_URL}${project.caseStudy.href}` };
+  }
+  const film = project.featuredFilm;
+  if (film && film.poster.publicPath) {
+    // Only verified metadata. uploadDate is omitted until the publication date is confirmed.
+    work.video = {
+      "@type": "VideoObject",
+      name: film.title,
+      description: film.description,
+      thumbnailUrl: `${SITE_URL}${film.poster.publicPath}`,
+      url: film.watchUrl,
+      ...(film.duration ? { duration: film.duration } : {}),
+      ...(film.uploadDate ? { uploadDate: film.uploadDate } : {}),
+      creator: { "@id": `${SITE_URL}/#organization` },
+    };
+  }
+  return work;
+}
+
+const ABOUT_ROUTE: RouteSeoMeta = {
+  path: "/about",
+  title: "About Laurent B. | Founder, Creative Director & AI Filmmaker | A.HEBRIDES.",
+  description:
+    "Laurent B. is a French-born creative director and AI filmmaker based in Stornoway, Outer Hebrides. After 25 years in hospitality, he founded ARTTEESHOW. and the independent creative studio A.HEBRIDES.",
+  canonical: `${SITE_URL}/about`,
+  robots: "index, follow",
+  ogType: "profile",
+  ogImage: `${SITE_URL}/og/about.jpg`,
+  ogImageAlt: "Laurent B., founder and creative director of A.HEBRIDES.",
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORGANIZATION_SCHEMA,
+      PERSON_SCHEMA,
+      ARTTEESHOW_ORG,
+      {
+        "@type": "AboutPage",
+        "@id": `${SITE_URL}/about#webpage`,
+        url: `${SITE_URL}/about`,
+        name: "About Laurent B. | A.HEBRIDES.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": PERSON_ID },
+        about: { "@id": PERSON_ID },
+        primaryImageOfPage: `${SITE_URL}/media/laurent-b-portrait.jpg`,
+        inLanguage: "en-GB",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
+        ],
+      },
+    ],
+  },
+};
+
+const PORTFOLIO_ROUTE: RouteSeoMeta = {
+  path: "/portfolio",
+  title: "Portfolio | AI Filmmaking, Fashion Campaigns & Creative Direction | A.HEBRIDES.",
+  description:
+    "Selected works from A.HEBRIDES.: cinematic fashion campaigns, artist collaborations, a Gaelic community film and original cinematic projects, directed by Laurent B. from the Outer Hebrides.",
+  canonical: `${SITE_URL}/portfolio`,
+  robots: "index, follow",
+  ogType: "website",
+  ogImage: `${SITE_URL}/og/portfolio.jpg`,
+  ogImageAlt: "The six Ōsaka Six collage tees by ARTTEESHOW. hanging in a shop window",
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORGANIZATION_SCHEMA,
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/portfolio#webpage`,
+        url: `${SITE_URL}/portfolio`,
+        name: "Selected Works | A.HEBRIDES.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-GB",
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: PUBLISHED_PROJECTS.length,
+          itemListElement: PUBLISHED_PROJECTS.map((project, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: projectCreativeWork(project),
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Portfolio", item: `${SITE_URL}/portfolio` },
+        ],
+      },
+    ],
   },
 };
 
@@ -98,6 +279,8 @@ export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
       ],
     },
   },
+  ABOUT_ROUTE,
+  PORTFOLIO_ROUTE,
   {
     path: "/case-study/artteeshow",
     title: "ARTTEESHOW. Case Study 001 | Fashion Brand & Shopify Creative Direction | A.HEBRIDES.",

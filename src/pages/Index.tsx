@@ -6,12 +6,16 @@ import CaseStudiesSection from "@/components/CaseStudiesSection";
 import StudioSection from "@/components/StudioSection";
 import ContactSection from "@/components/ContactSection";
 import FooterSection from "@/components/FooterSection";
+import SiteNav from "@/components/SiteNav";
+import { useScrollToHash } from "@/hooks/useScrollToHash";
 
 const Index = () => {
   const containerRef = useFadeIn();
+  useScrollToHash();
 
   return (
-    <div ref={containerRef} className="bg-background">
+    <div ref={containerRef} className="relative bg-background">
+      <SiteNav variant="overlay" />
       <main>
         <HeroSection />
         <div className="fade-in-section"><ContradictionSection /></div>
