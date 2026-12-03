@@ -41,7 +41,7 @@ const ChapterHeading = ({ project, chapter }: { project: PortfolioProject; chapt
     <p className="text-muted-foreground text-xs tracking-[0.3em] uppercase mb-3">
       {chapter.number} · <span className={/[a-z]/.test(project.title) ? "as-written" : undefined}>{project.title}</span>
     </p>
-    <h3 id={`${project.slug}-${chapter.id}`} className="heading-display text-foreground text-2xl lg:text-4xl leading-tight">
+    <h3 id={`${project.slug}-${chapter.id}`} className="scroll-mt-[5.5rem] heading-display text-foreground text-2xl lg:text-4xl leading-tight">
       {chapter.title}
     </h3>
   </div>

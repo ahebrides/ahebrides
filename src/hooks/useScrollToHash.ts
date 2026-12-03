@@ -15,17 +15,38 @@ import { useLocation, useNavigationType } from "react-router-dom";
  *   navigations are left to the browser's own scroll restoration.
  * - The jump is always instant, so reduced-motion preferences are respected
  *   and nothing animates the visitor across a long page.
+ * - After an in-app navigation, keyboard and screen-reader focus moves to the
+ *   destination (the target section, or <main> for a new page), so a choice
+ *   made in the menu lands where the visitor sees it.
  */
 
 const isRendered = (el: HTMLElement) => el.getClientRects().length > 0;
+
+const focusWithoutScroll = (el: HTMLElement) => {
+  if (!el.hasAttribute("tabindex") && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) {
+    el.setAttribute("tabindex", "-1");
+    el.style.outline = "none";
+  }
+  el.focus({ preventScroll: true });
+};
+
+let firstRender = true;
 
 export const useScrollToHash = () => {
   const { pathname, hash, key } = useLocation();
   const navigationType = useNavigationType();
 
   useEffect(() => {
+    // The initial page load keeps the browser's own focus and scroll.
+    const initial = firstRender;
+    firstRender = false;
+
     if (!hash) {
       if (navigationType !== "POP") window.scrollTo(0, 0);
+      if (!initial) {
+        const main = document.getElementById("main");
+        if (main) focusWithoutScroll(main);
+      }
       return;
     }
 
@@ -58,6 +79,7 @@ export const useScrollToHash = () => {
         return;
       }
       align();
+      if (!initial) focusWithoutScroll(el);
       // Re-align on layout shifts until the visitor takes over.
       if (typeof ResizeObserver !== "undefined") {
         observer = new ResizeObserver(() => !cancelled && align());

@@ -265,6 +265,23 @@ const MOTION_ROUTE: RouteSeoMeta = {
   },
 };
 
+/** THE INDEX.: holding page for a future project. Same treatment as /motion. */
+const THE_INDEX_ROUTE: RouteSeoMeta = {
+  path: "/the-index",
+  title: "The Index | Coming Soon | A.HEBRIDES.",
+  description:
+    "THE INDEX.: a different way to explore the work of A.HEBRIDES. Films, art, ideas, experiments and connections. Coming soon.",
+  canonical: `${SITE_URL}/the-index`,
+  robots: "noindex, follow",
+  ogType: "website",
+  ogImage: `${SITE_URL}/og/portfolio.jpg`,
+  ogImageAlt: "THE INDEX. by A.HEBRIDES.",
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@graph": [ORGANIZATION_SCHEMA],
+  },
+};
+
 export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
   {
     path: "/",
@@ -303,6 +320,7 @@ export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
   ABOUT_ROUTE,
   PORTFOLIO_ROUTE,
   MOTION_ROUTE,
+  THE_INDEX_ROUTE,
   {
     path: "/case-study/artteeshow",
     title: "ARTTEESHOW. Case Study 001 | Fashion Brand & Shopify Creative Direction | A.HEBRIDES.",

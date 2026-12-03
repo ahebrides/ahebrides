@@ -1,6 +1,6 @@
 const ContradictionSection = () => {
   return (
-    <section className="bg-background px-6 md:px-16 py-24 md:py-32">
+    <section id="contradiction" className="bg-background px-6 md:px-16 py-24 md:py-32">
       <div className="max-w-6xl mx-auto">
         <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-16 md:mb-24">
           THE CONTRADICTION.

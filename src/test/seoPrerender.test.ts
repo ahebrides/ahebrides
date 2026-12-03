@@ -147,8 +147,8 @@ describe("SEO, Prerendering & Crawlability", () => {
     for (const route of ROUTE_SEO_LIST.filter(isIndexable)) {
       expect(sitemap).toContain(`<loc>${route.canonical}</loc>`);
     }
-    // Every public page except the in-construction Motion archive stays indexable.
-    expect(ROUTE_SEO_LIST.filter((r) => !isIndexable(r)).map((r) => r.path)).toEqual(["/motion"]);
+    // Every public page except the in-construction Motion archive and THE INDEX. holding page stays indexable.
+    expect(ROUTE_SEO_LIST.filter((r) => !isIndexable(r)).map((r) => r.path)).toEqual(["/motion", "/the-index"]);
   });
 
   it("lists the new public pages in llms.txt", () => {

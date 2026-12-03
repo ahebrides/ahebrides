@@ -1,54 +1,26 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
-import { NAV_ITEMS, type NavItem } from "@/data/navigation";
+import ExploreOverlay from "@/components/nav/ExploreOverlay";
+import MenuIcon from "@/components/nav/MenuIcon";
 
 /**
- * Global navigation.
+ * Global header.
  *
- * - Fixed, compact header that stays available on long pages.
- * - "overlay" variant (homepage) sits transparently on the hero photography
- *   with a soft top gradient for legibility, and turns solid once scrolled.
- *   Its small wordmark stays hidden while the large hero heading is on screen
- *   and fades in once the visitor scrolls past the hero (no layout shift: the
- *   space is always reserved).
- * - Below 1024px the links move into a full-screen menu (Radix Dialog: focus
- *   trap, Escape to close, focus returned to the Menu button, scroll locked
- *   and restored).
- * - All destinations are plain links in the prerendered HTML; the footer
- *   repeats them for visitors without JavaScript.
+ * - Minimal and fixed on every page: wordmark, two quick links on desktop
+ *   (Portfolio, Start a project) and a clearly labelled MENU control that
+ *   opens EXPLORE THE STUDIO. (src/components/nav/ExploreOverlay.tsx).
+ * - "overlay" variant (homepage) sits on the hero photography with a soft
+ *   top gradient and turns solid once scrolled. Its wordmark stays hidden
+ *   while the hero heading is on screen and fades in once it has scrolled
+ *   past (no layout shift: the space is always reserved).
+ * - Without JavaScript the quick links still work and the footer carries
+ *   every destination.
  */
 
 interface SiteNavProps {
   variant?: "bar" | "overlay";
 }
-
-const isCurrent = (item: NavItem, pathname: string, activeSection: string | null) => {
-  if (item.section) return pathname === "/" && activeSection === item.section;
-  if (item.to === "/") return pathname === "/" && !activeSection;
-  return pathname === item.to || pathname.startsWith(`${item.to}/`);
-};
-
-/** Tracks which homepage section (work, services, contact) is in the middle of the viewport. */
-const useActiveHomeSection = (enabled: boolean) => {
-  const [active, setActive] = useState<string | null>(null);
-  useEffect(() => {
-    if (!enabled || typeof IntersectionObserver === "undefined") return;
-    const ids = NAV_ITEMS.flatMap((i) => (i.section ? [i.section] : []));
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
-        setActive(ids.find((id) => visible.has(id)) ?? null);
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [enabled]);
-  return active;
-};
 
 const SiteNav = ({ variant = "bar" }: SiteNavProps) => {
   const { pathname, hash } = useLocation();
@@ -57,7 +29,6 @@ const SiteNav = ({ variant = "bar" }: SiteNavProps) => {
   // Server render: the homepage wordmark starts hidden, as the hero heading is in view.
   const [pastHero, setPastHero] = useState(!overlay);
   const [menuOpen, setMenuOpen] = useState(false);
-  const activeSection = useActiveHomeSection(pathname === "/");
 
   useEffect(() => {
     let frame = 0;
@@ -93,11 +64,22 @@ const SiteNav = ({ variant = "bar" }: SiteNavProps) => {
     return () => observer.disconnect();
   }, [overlay]);
 
-  // Close the menu whenever the route or hash changes.
-  useEffect(() => setMenuOpen(false), [pathname, hash]);
+  // Close on any route or hash change (including browser back and forward).
+  useEffect(() => {
+    document.getElementById("root")?.removeAttribute("inert");
+    setMenuOpen(false);
+  }, [pathname, hash]);
+
+  const onOpenChange = (open: boolean) => {
+    // Release the page before Radix returns focus to the MENU button.
+    if (!open) document.getElementById("root")?.removeAttribute("inert");
+    setMenuOpen(open);
+  };
 
   const solid = !overlay || scrolled;
   const showWordmark = !overlay || pastHero;
+  const quickLink =
+    "hidden lg:inline-flex items-center h-11 text-[13px] font-medium tracking-[0.16em] uppercase transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
   return (
     <>
@@ -127,91 +109,30 @@ const SiteNav = ({ variant = "bar" }: SiteNavProps) => {
             A. HEBRIDES.<span className="sr-only"> Home</span>
           </Link>
 
-          <ul className="hidden lg:flex items-center gap-7 xl:gap-9">
-            {NAV_ITEMS.map((item) => {
-              const current = isCurrent(item, pathname, activeSection);
-              return (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    aria-current={current ? (item.section ? "location" : "page") : undefined}
-                    className={`relative py-2 text-[13px] font-medium tracking-[0.16em] uppercase transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:bg-accent after:transition-transform after:origin-left ${
-                      current
-                        ? "text-foreground after:scale-x-100"
-                        : "text-foreground/75 hover:text-foreground after:scale-x-0 hover:after:scale-x-100"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
-            <Dialog.Trigger
-              className="lg:hidden inline-flex items-center gap-3 h-11 -mr-2 px-2 text-[13px] font-medium tracking-[0.2em] uppercase text-foreground focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
-              aria-label="Open menu"
+          <div className="flex items-center gap-8">
+            <Link
+              to="/portfolio"
+              aria-current={pathname === "/portfolio" ? "page" : undefined}
+              className={`${quickLink} ${pathname === "/portfolio" ? "text-accent" : "text-foreground hover:text-accent"}`}
             >
-              Menu
-              <span aria-hidden="true" className="flex flex-col gap-[5px] w-5">
-                <span className="h-px bg-current" />
-                <span className="h-px bg-current" />
-              </span>
-            </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none" />
-              <Dialog.Content
-                className="fixed inset-0 z-50 flex flex-col overflow-y-auto data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none focus:outline-none"
-                style={{
-                  paddingTop: "env(safe-area-inset-top)",
-                  paddingBottom: "env(safe-area-inset-bottom)",
-                  paddingLeft: "env(safe-area-inset-left)",
-                  paddingRight: "env(safe-area-inset-right)",
-                }}
+              Portfolio
+            </Link>
+            <Link
+              to={{ pathname: "/", hash: "contact" }}
+              className={`${quickLink} px-4 border border-foreground/50 text-foreground hover:border-foreground hover:bg-foreground hover:text-background`}
+            >
+              Start a project
+            </Link>
+            <Dialog.Root open={menuOpen} onOpenChange={onOpenChange}>
+              <Dialog.Trigger
+                className="menu-trigger inline-flex items-center gap-3 h-11 -mr-2 px-2 text-[13px] font-medium tracking-[0.2em] uppercase text-foreground focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+                aria-label="Menu: explore the studio"
               >
-                <div className="h-16 px-6 md:px-16 flex items-center justify-between shrink-0">
-                  <Dialog.Title className="heading-display text-foreground text-lg tracking-tight">A. HEBRIDES.</Dialog.Title>
-                  <Dialog.Close className="inline-flex items-center gap-3 h-11 -mr-2 px-2 text-[13px] font-medium tracking-[0.2em] uppercase text-foreground focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent">
-                    Close <span aria-hidden="true" className="text-xl leading-none">×</span>
-                  </Dialog.Close>
-                </div>
-                <Dialog.Description className="sr-only">Site navigation</Dialog.Description>
-                <nav aria-label="Main navigation" className="flex-1 px-6 md:px-16 pt-6 pb-10">
-                  <ol className="border-t border-border">
-                    {NAV_ITEMS.map((item, i) => {
-                      const current = isCurrent(item, pathname, activeSection);
-                      return (
-                        <li key={item.to} className="border-b border-border">
-                          <Link
-                            to={item.to}
-                            onClick={() => setMenuOpen(false)}
-                            aria-current={current ? (item.section ? "location" : "page") : undefined}
-                            className="flex items-baseline gap-5 py-4 min-h-[56px] group focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
-                          >
-                            <span className="text-xs font-mono text-muted-foreground w-6">{String(i + 1).padStart(2, "0")}</span>
-                            <span
-                              className={`heading-display text-3xl sm:text-4xl leading-none transition-colors ${
-                                current ? "text-accent" : "text-foreground group-hover:text-accent"
-                              }`}
-                            >
-                              {item.label}
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                  <a
-                    href="mailto:laurent@ahebrides.co.uk"
-                    className="inline-block mt-10 text-muted-foreground text-sm hover:text-foreground transition-colors"
-                  >
-                    laurent@ahebrides.co.uk
-                  </a>
-                </nav>
-              </Dialog.Content>
-            </Dialog.Portal>
-          </Dialog.Root>
+                Menu <MenuIcon />
+              </Dialog.Trigger>
+              <ExploreOverlay open={menuOpen} onOpenChange={onOpenChange} />
+            </Dialog.Root>
+          </div>
         </nav>
       </header>
       {/* Reserve the header's height on pages where content starts below it. */}

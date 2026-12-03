@@ -118,7 +118,7 @@ export const STATUS_LABEL: Record<ProductionStatus, string> = {
 };
 
 /** Matches the `interest` values understood by the enquiry form. */
-export type EnquiryInterest = "film" | "campaign" | "collection" | "web" | "ai" | "general";
+export type EnquiryInterest = "film" | "campaign" | "collection" | "brand" | "content" | "web" | "ai" | "general";
 
 export interface PortfolioImage {
   src: string;

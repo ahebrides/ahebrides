@@ -1,8 +1,14 @@
 import { Link } from "react-router-dom";
 import ahebridesLogo from "@/assets/ahebrides-logo.png";
-import { FOOTER_EXTRA_ITEMS, NAV_ITEMS } from "@/data/navigation";
+import { SITE_NAVIGATION } from "@/data/siteNavigation";
 
-const EXPLORE_LINKS = [...NAV_ITEMS, ...FOOTER_EXTRA_ITEMS];
+// Every destination of the navigation registry, plus both case studies: the
+// complete no-JavaScript route to every page.
+const EXPLORE_LINKS = [
+  ...SITE_NAVIGATION.map((d) => ({ label: d.note ? `${d.label} (${d.note.toLowerCase()})` : d.label, to: d.href })),
+  { label: "Case Study 001: ARTTEESHOW.", to: "/case-study/artteeshow" },
+  { label: "Case Study 002: Dè Tha Dol?", to: "/case-study/de-tha-dol" },
+];
 
 const FooterSection = () => {
   return (
@@ -25,7 +31,7 @@ const FooterSection = () => {
             <p className="text-muted-foreground text-xs tracking-[0.2em] uppercase mb-4">Explore</p>
             <ul className="space-y-2">
               {EXPLORE_LINKS.map((item) => (
-                <li key={item.to}>
+                <li key={item.label}>
                   <Link to={item.to} className="text-muted-foreground text-sm hover:text-foreground transition-colors">
                     {item.label}
                   </Link>

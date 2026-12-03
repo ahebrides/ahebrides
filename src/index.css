@@ -104,4 +104,75 @@
       transition: none;
     }
   }
+
+  /* MENU icon: two lines that even out on hover and cross into an X when open. */
+  .menu-icon {
+    position: relative;
+    display: inline-block;
+    width: 22px;
+    height: 10px;
+  }
+  .menu-icon__line {
+    position: absolute;
+    right: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.25s ease, transform 0.3s cubic-bezier(0.7, 0, 0.2, 1), top 0.3s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .menu-icon__line--a { top: 1px; width: 22px; }
+  .menu-icon__line--b { top: 8px; width: 13px; }
+  .menu-trigger:hover .menu-icon__line--b,
+  .menu-trigger:focus-visible .menu-icon__line--b { width: 22px; }
+  .menu-icon--open .menu-icon__line { width: 20px; top: 4.5px; animation: menu-cross 0.35s cubic-bezier(0.7, 0, 0.2, 1) both; }
+  .menu-icon--open .menu-icon__line--a { --cross: 45deg; }
+  .menu-icon--open .menu-icon__line--b { --cross: -45deg; }
+  @keyframes menu-cross {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(var(--cross)); }
+  }
+
+  /* EXPLORE THE STUDIO. choreography: a mask opens from the top (~380ms),
+     labels arrive in a short stagger, the preview settles with depth. All
+     interactive immediately; nothing is queued. */
+  .explore-overlay[data-state="open"] { animation: explore-open 0.38s cubic-bezier(0.7, 0, 0.2, 1) both; }
+  .explore-overlay[data-state="closed"] { animation: explore-close 0.2s ease-in both; }
+  @keyframes explore-open {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes explore-close {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  .explore-item { animation: explore-rise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes explore-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  .explore-drill { animation: explore-fade 0.28s ease-out both; }
+  .explore-caption { animation: explore-fade 0.3s ease-out both; }
+  .explore-preview { animation: explore-depth 0.5s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .explore-image { animation: explore-fade 0.35s ease-out both; }
+  @keyframes explore-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes explore-depth {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .explore-overlay[data-state],
+    .explore-item,
+    .explore-drill,
+    .explore-caption,
+    .explore-preview,
+    .explore-image,
+    .menu-icon--open .menu-icon__line {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+    }
+    .menu-icon__line { transition: none; }
+  }
 }

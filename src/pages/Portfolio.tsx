@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useFadeIn } from "@/hooks/useFadeIn";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
@@ -7,11 +7,9 @@ import FooterSection from "@/components/FooterSection";
 import { PrimaryCta, SecondaryCta } from "@/components/EnquiryCta";
 import ProjectSection from "@/components/portfolio/ProjectSection";
 import { StatusBadge } from "@/components/portfolio/ProjectParts";
-import TheIndex, { type IndexItem } from "@/components/the-index/TheIndex";
 import {
   PORTFOLIO_CATEGORIES,
   PUBLISHED_PROJECTS,
-  STATUS_LABEL,
   enquiryHref,
   type PortfolioCategory,
   type PortfolioProject,
@@ -54,17 +52,6 @@ const Portfolio = () => {
     if (hash) reveal(decodeURIComponent(hash.slice(1)));
   }, [hash, key, reveal]);
 
-  const indexItems = useMemo<IndexItem[]>(
-    () =>
-      PUBLISHED_PROJECTS.map((p) => ({
-        id: p.slug,
-        number: p.number,
-        label: p.title,
-        asWritten: /[a-z]/.test(p.title),
-        note: p.status !== "released" ? STATUS_LABEL[p.status] : undefined,
-      })),
-    []
-  );
 
   return (
     <div ref={containerRef} className="bg-background text-foreground">
@@ -131,11 +118,10 @@ const Portfolio = () => {
                 );
               })}
             </div>
-            <p aria-live="polite" className="sr-only">
+            <p aria-live="polite" className="hidden md:block shrink-0 text-xs font-mono text-muted-foreground">
               {visibleCount} {visibleCount === 1 ? "project" : "projects"}
-              {filter !== "all" && <> in {activeLabel}</>}
+              {filter !== "all" && <span className="sr-only"> in {activeLabel}</span>}
             </p>
-            <TheIndex title="Portfolio" items={indexItems} onSelect={reveal} />
           </div>
         </div>
 

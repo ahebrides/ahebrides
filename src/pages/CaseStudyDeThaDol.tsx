@@ -2,21 +2,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { useFadeIn } from "@/hooks/useFadeIn";
 import FooterSection from "@/components/FooterSection";
 import SiteNav from "@/components/SiteNav";
-import TheIndex, { type IndexItem } from "@/components/the-index/TheIndex";
 import ContentsList from "@/components/the-index/ContentsList";
+import { CASE_STUDY_002_CHAPTERS } from "@/data/siteNavigation";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
 
-const CHAPTERS: IndexItem[] = [
-  { id: "a-phrase", number: "01", label: "A Phrase, Not a Slogan" },
-  { id: "living-experience", number: "02", label: "A Living Experience" },
-  { id: "three-builds", number: "03", label: "Three AI Builds" },
-  { id: "production-build", number: "04", label: "Merged Shopify Build" },
-  { id: "four-passes", number: "05", label: "Four Measured Passes" },
-  { id: "documentary", number: "06", label: "Community Documentary" },
-  { id: "deliverables", number: "07", label: "Measured Deliverables" },
-  { id: "what-it-demonstrates", number: "08", label: "What This Demonstrates" },
-  { id: "lets-build", number: "09", label: "Let's Build Something" },
-];
+const CHAPTERS = CASE_STUDY_002_CHAPTERS.map((c, i) => ({ ...c, number: String(i + 1).padStart(2, "0") }));
 
 import heroPoster from "@/assets/dtd/hero-poster.jpg";
 import productFlatlay from "@/assets/dtd/product-flatlay.jpg";
@@ -99,8 +89,6 @@ const CaseStudyDeThaDol = () => {
           className="w-full aspect-[16/9] object-cover object-center"
         />
       </div>
-
-      <TheIndex title="Case Study 002" items={CHAPTERS} variant="bar" />
 
       {/* 1. THE ORIGIN */}
       <div className="fade-in-section">

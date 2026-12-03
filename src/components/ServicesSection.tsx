@@ -1,21 +1,6 @@
-const services = [
-  {
-    title: "Campaign Production",
-    description: "Full AI-generated campaign visuals. Editorial quality, delivered in days, not months.",
-  },
-  {
-    title: "Brand Identity",
-    description: "Visual identity systems built with AI precision. From logo to full brand world.",
-  },
-  {
-    title: "Content Creation",
-    description: "Ongoing content pipelines for social, web, and print. Consistent, scalable, beautiful.",
-  },
-  {
-    title: "AI Influencer Deployment",
-    description: "Custom AI-generated brand ambassadors. Full creative control, zero logistics.",
-  },
-];
+import { EnquiryLink } from "@/components/EnquiryCta";
+import { SERVICES } from "@/data/siteNavigation";
+
 
 const ServicesSection = () => {
   return (
@@ -25,17 +10,15 @@ const ServicesSection = () => {
           SERVICES.
         </h2>
         <div className="grid md:grid-cols-2 gap-px bg-border">
-          {services.map((service) => (
-            <div key={service.title} className="bg-secondary p-8 md:p-12">
+          {SERVICES.map((service) => (
+            <div key={service.id} id={service.id} className="bg-secondary p-8 md:p-12">
               <h3 className="text-foreground text-xl md:text-2xl font-bold tracking-tight mb-4">
                 {service.title}
               </h3>
               <p className="text-muted-foreground font-light leading-relaxed mb-6">
                 {service.description}
               </p>
-              <button onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })} className="text-accent text-sm tracking-widest uppercase hover:text-accent/80 transition-colors bg-transparent border-none cursor-pointer p-0">
-                Learn More →
-              </button>
+              <EnquiryLink interest={service.interest}>Learn More →</EnquiryLink>
             </div>
           ))}
         </div>

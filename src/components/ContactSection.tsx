@@ -8,6 +8,8 @@ import { toast } from "sonner";
 const INTEREST_TO_PROJECT_TYPE: Record<string, string> = {
   campaign: "Campaign",
   collection: "Collection Campaign",
+  brand: "Brand Identity",
+  content: "Content",
   film: "Film / Motion",
   web: "Website / E-commerce",
   ai: "AI Solutions",

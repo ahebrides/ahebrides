@@ -1,5 +1,7 @@
 # A.HEBRIDES. Second pass: editorial refinement, navigation and motion archive
 
+> **Superseded in part (revised navigation brief).** The persistent chapter navigator described below as "THE INDEX." (sections 4 and 5, and its files) has been removed. Site navigation is now the immersive EXPLORE THE STUDIO. overlay, opened from the MENU control: see `docs/immersive-navigation-report.md`. The name THE INDEX. now belongs only to the future project at `/the-index` (coming soon).
+
 Branch: `second-pass-review` (from `main` at `8dea636`). Not merged into `main`. Not deployed to production.
 
 ## 1. Files created or modified

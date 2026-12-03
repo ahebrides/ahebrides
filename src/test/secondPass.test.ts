@@ -4,7 +4,7 @@ import path from "node:path";
 import { ROUTE_SEO_LIST, isIndexable } from "../lib/seo";
 import { PUBLISHED_PROJECTS, STATUS_LABEL } from "../data/portfolio";
 import { MOTION_FILMS } from "../data/motion";
-import { NAV_ITEMS } from "../data/navigation";
+import { SITE_NAVIGATION } from "../data/siteNavigation";
 
 const distDir = path.resolve(__dirname, "../../dist");
 const read = (rel: string) => fs.readFileSync(path.join(distDir, rel), "utf-8");
@@ -18,6 +18,7 @@ const PAGES: Record<string, string> = {
   "/motion": "motion.html",
   "/case-study/artteeshow": "case-study/artteeshow.html",
   "/case-study/de-tha-dol": "case-study/de-tha-dol.html",
+  "/the-index": "the-index.html",
 };
 
 describe("Second pass: portfolio order and content", () => {
@@ -135,7 +136,7 @@ describe("Second pass: navigation and Motion", () => {
   it("offers every navigation destination, a skip link and a main landmark on every page", () => {
     for (const file of Object.values(PAGES)) {
       const html = read(file);
-      for (const item of NAV_ITEMS) expect(html, `${file} → ${item.to}`).toContain(`href="${item.to}"`);
+      for (const dest of SITE_NAVIGATION) expect(html, `${file} → ${dest.href}`).toContain(`href="${dest.href}"`);
       expect(html).toContain('href="#main"');
       expect(html).toContain('id="main"');
     }
@@ -147,7 +148,7 @@ describe("Second pass: navigation and Motion", () => {
     expect(html).toContain("In construction");
     expect(html).toContain("Stories in motion. Ideas brought to life.");
     expect(read("sitemap.xml")).not.toContain("/motion");
-    for (const route of ROUTE_SEO_LIST.filter((r) => r.path !== "/motion")) {
+    for (const route of ROUTE_SEO_LIST.filter((r) => r.path !== "/motion" && r.path !== "/the-index")) {
       expect(isIndexable(route), route.path).toBe(true);
       expect(read(PAGES[route.path])).toContain('<meta name="robots" content="index, follow" />');
     }

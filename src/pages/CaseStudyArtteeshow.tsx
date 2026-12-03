@@ -2,20 +2,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { useFadeIn } from "@/hooks/useFadeIn";
 import FooterSection from "@/components/FooterSection";
 import SiteNav from "@/components/SiteNav";
-import TheIndex, { type IndexItem } from "@/components/the-index/TheIndex";
 import ContentsList from "@/components/the-index/ContentsList";
+import { CASE_STUDY_001_CHAPTERS } from "@/data/siteNavigation";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
 
-const CHAPTERS: IndexItem[] = [
-  { id: "the-brand", number: "01", label: "The Brand" },
-  { id: "manifesto", number: "02", label: "Creative Manifesto" },
-  { id: "the-work", number: "03", label: "The Work" },
-  { id: "the-experience", number: "04", label: "The Experience" },
-  { id: "beyond-clothing", number: "05", label: "Beyond Clothing" },
-  { id: "the-proof", number: "06", label: "The Proof" },
-  { id: "for-you", number: "07", label: "What This Means for You" },
-  { id: "lets-build", number: "08", label: "Let's Build Something" },
-];
+const CHAPTERS = CASE_STUDY_001_CHAPTERS.map((c, i) => ({ ...c, number: String(i + 1).padStart(2, "0") }));
 
 import atsHero from "@/assets/ats-hero.jpg";
 import atsRack from "@/assets/ats-rack.jpg";
@@ -72,8 +63,6 @@ const CaseStudyArtteeshow = () => {
           className="w-full aspect-[16/9] object-cover object-center"
         />
       </div>
-
-      <TheIndex title="Case Study 001" items={CHAPTERS} variant="bar" />
 
       {/* THE BRAND */}
       <div className="fade-in-section">

@@ -3,8 +3,8 @@ import { useFadeIn } from "@/hooks/useFadeIn";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
 import SiteNav from "@/components/SiteNav";
 import FooterSection from "@/components/FooterSection";
-import TheIndex, { type IndexItem } from "@/components/the-index/TheIndex";
 import ContentsList from "@/components/the-index/ContentsList";
+import { ABOUT_CHAPTERS } from "@/data/siteNavigation";
 import { EnquiryLink, PrimaryCta, SecondaryCta } from "@/components/EnquiryCta";
 import { enquiryHref } from "@/data/portfolio";
 
@@ -13,15 +13,6 @@ import atsCastle from "@/assets/ats-castle.jpg";
 import osakaBaroque from "@/assets/artteeshow-2.jpg";
 import luskentyreImg from "@/assets/luskentyre.jpeg";
 
-const ABOUT_CHAPTERS: IndexItem[] = [
-  { id: "before-the-studio", number: "01", label: "Before the Studio" },
-  { id: "making-things", number: "02", label: "A History of Making Things" },
-  { id: "artteeshow", number: "03", label: "ARTTEESHOW." },
-  { id: "the-studio", number: "04", label: "The Birth of A.HEBRIDES." },
-  { id: "original-projects", number: "05", label: "Beyond Advertising" },
-  { id: "outer-hebrides", number: "06", label: "The Outer Hebrides" },
-  { id: "work-with-me", number: "07", label: "Work With Me" },
-];
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <p className="text-muted-foreground text-xs tracking-[0.3em] uppercase mb-4">{children}</p>
@@ -87,7 +78,7 @@ const About = () => {
                     where art, storytelling, technology and business could exist together. That practice is A.HEBRIDES.
                   </p>
                 </div>
-                <ContentsList items={ABOUT_CHAPTERS} />
+                <ContentsList items={ABOUT_CHAPTERS.map((c) => ({ id: c.id.replace(/^about-/, ""), number: c.number ?? "", label: c.label }))} />
               </div>
               <figure className="md:col-span-5">
                 <img
@@ -103,8 +94,6 @@ const About = () => {
               </figure>
             </div>
           </section>
-
-          <TheIndex title="About" items={ABOUT_CHAPTERS} variant="bar" />
 
           {/* 01 · BEFORE THE STUDIO */}
           <div className="fade-in-section">

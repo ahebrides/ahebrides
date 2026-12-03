@@ -1,10 +1,14 @@
-import type { IndexItem } from "./TheIndex";
+export interface ContentsItem {
+  id: string;
+  number: string;
+  label: string;
+}
 
 /**
  * Plain prerendered anchor index. It is the navigator for visitors without
  * JavaScript and a quick overview for everyone else.
  */
-const ContentsList = ({ items, label = "Contents" }: { items: IndexItem[]; label?: string }) => (
+const ContentsList = ({ items, label = "Contents" }: { items: ContentsItem[]; label?: string }) => (
   <nav aria-label={label} className="mt-12">
     <p className="text-muted-foreground text-xs tracking-[0.25em] uppercase mb-3">{label}</p>
     <ol className="grid sm:grid-cols-2 gap-x-8 border-t border-border">
