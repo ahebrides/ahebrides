@@ -3,7 +3,8 @@ import { SERVICES } from "@/data/services";
 
 /**
  * Homepage SERVICES.: the four disciplines as an image-led editorial grid.
- * Each card is one link to its section on /services. Images are real work;
+ * Each card is one link to its section on /services. Images are real work
+ * (a service can set its own homepage media, e.g. two whole process cards);
  * hover adds a slow push-in and a cyan rule, never a darkening or filter.
  * Older homepage anchors (#service-…) are kept on the matching card.
  */
@@ -11,9 +12,11 @@ import { SERVICES } from "@/data/services";
 const CARD_FOCUS: Record<string, string> = {
   "creative-production": "50% 30%",
   "brand-art-direction": "50% 40%",
-  "digital-experiences": "0% 0%",
-  "ai-solutions": "50% 62%",
+  "digital-experiences": "50% 50%",
 };
+
+const srcSetOf = (img: { src: string; srcSmall?: string; smallWidth?: number; width?: number }) =>
+  img.srcSmall && img.smallWidth && img.width ? `${img.srcSmall} ${img.smallWidth}w, ${img.src} ${img.width}w` : undefined;
 
 const ServicesSection = () => (
   <section id="services" aria-labelledby="services-home-title" className="bg-secondary px-6 md:px-16 py-24 md:py-32">
@@ -29,9 +32,7 @@ const ServicesSection = () => (
 
       <ul className="grid md:grid-cols-2 gap-x-8 gap-y-14 md:gap-y-20">
         {SERVICES.map((service) => {
-          const img = service.visual;
-          const srcSet =
-            img.srcSmall && img.smallWidth && img.width ? `${img.srcSmall} ${img.smallWidth}w, ${img.src} ${img.width}w` : undefined;
+          const media = service.homeVisuals ?? [service.visual];
           return (
             <li key={service.id} id={`home-${service.id}`} className="relative">
               {service.legacyAnchors.map((a) => (
@@ -42,16 +43,35 @@ const ServicesSection = () => (
                 className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 <div className="relative overflow-hidden bg-background aspect-[16/10]">
-                  <img
-                    src={img.src}
-                    srcSet={srcSet}
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    alt={img.alt}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: CARD_FOCUS[service.id] ?? img.focus }}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
+                  {media.length === 1 ? (
+                    <img
+                      src={media[0].src}
+                      srcSet={srcSetOf(media[0])}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      alt={media[0].alt}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: CARD_FOCUS[service.id] ?? media[0].focus }}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                  ) : (
+                    // Several whole cards side by side: contained, never cropped, aligned top and bottom.
+                    <div className="absolute inset-0 flex items-stretch justify-center gap-[3%] px-[6%] py-[5%] transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                      {media.map((m) => (
+                        <img
+                          key={m.src}
+                          src={m.src}
+                          srcSet={srcSetOf(m)}
+                          sizes="(min-width: 768px) 22vw, 45vw"
+                          alt={m.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-auto min-w-0 object-contain"
+                          style={{ aspectRatio: m.ratio }}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <span
                   aria-hidden="true"

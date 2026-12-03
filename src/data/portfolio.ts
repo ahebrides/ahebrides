@@ -470,8 +470,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         ],
         media: [
           {
-            ...img(counterTitle, counterTitleSm, 800, 407, "800/1491"),
-            alt: "THE COUNTER title treatment: tall letterforms framing a woman standing in the café at night",
+            ...img(counterTitle, counterTitleSm, 1055, 528, "1055/1491"),
+            alt: "THE COUNTER poster: tall letterforms framing a woman standing in the café at night, with the series notes in the left margin",
             caption: "Title treatment",
           },
         ],
@@ -987,6 +987,37 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ];
 
 export const PUBLISHED_PROJECTS = PORTFOLIO_PROJECTS.filter((p) => p.published);
+
+/**
+ * Upcoming work, announced as a teaser after the published projects. Never
+ * numbered, never counted with them and never given dates, specifications or
+ * availability until they exist.
+ */
+export interface UpcomingProject {
+  slug: string;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  statusLabel: string;
+  context: string;
+  categories: PortfolioCategory[];
+  /** Plain description for the archive and structured listings. */
+  description: string;
+}
+
+export const UPCOMING_PROJECTS: UpcomingProject[] = [
+  {
+    slug: "ash-long-remaster",
+    title: "THE ASH LONG.",
+    subtitle: "COLLECTION REMASTER.",
+    tagline: "A collection revisited. A new visual chapter.",
+    statusLabel: "In development / Coming soon",
+    context: "ARTTEESHOW.",
+    categories: ["fashion"],
+    description:
+      "An earlier ARTTEESHOW. collection, revisited with a new visual chapter. In development: no campaign has been released yet.",
+  },
+];
 
 export function getProject(slug: string): PortfolioProject | undefined {
   return PUBLISHED_PROJECTS.find((p) => p.slug === slug);

@@ -6,6 +6,7 @@ import FooterSection from "@/components/FooterSection";
 import { PrimaryCta, SecondaryCta } from "@/components/EnquiryCta";
 import { MediaFrame } from "@/components/portfolio/ProjectParts";
 import { JustifiedRow } from "@/components/portfolio/FeatureLayout";
+import ProcessBreakdown from "@/components/ProcessBreakdown";
 import { SERVICES, type Service } from "@/data/services";
 import { enquiryHref } from "@/data/portfolio";
 
@@ -41,11 +42,21 @@ const ServiceSection = ({ service, alt }: { service: Service; alt: boolean }) =>
     </div>
 
     <div className="px-6 md:px-16">
-      <MediaFrame
-        image={{ ...service.visual, caption: service.visual.label }}
-        sizes={isPortrait(service.visual.ratio) ? "(min-width: 768px) 576px, 100vw" : "(min-width: 1280px) 1152px, 100vw"}
-        className={isPortrait(service.visual.ratio) ? "max-w-xl mx-auto" : "max-w-6xl mx-auto"}
-      />
+      {service.breakdown ? (
+        <ProcessBreakdown
+          id={`${service.id}-breakdown`}
+          title={service.breakdown.title}
+          subtitle={service.breakdown.subtitle}
+          intro="The five cards published with the ERASED release show the production system behind a finished film: original artwork, a timed script, a fixed cast and fixed locations, coordinated before anything is generated. It is evidence of structured AI production, not of a deployed business automation system."
+          steps={service.breakdown.steps}
+        />
+      ) : (
+        <MediaFrame
+          image={{ ...service.visual, caption: service.visual.label }}
+          sizes={isPortrait(service.visual.ratio) ? "(min-width: 768px) 576px, 100vw" : "(min-width: 1280px) 1152px, 100vw"}
+          className={isPortrait(service.visual.ratio) ? "max-w-xl mx-auto" : "max-w-6xl mx-auto"}
+        />
+      )}
     </div>
 
     <div className="px-6 md:px-16 py-16 md:py-24">

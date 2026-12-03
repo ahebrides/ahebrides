@@ -13,15 +13,17 @@ import { getFilm } from "./motion";
 import atsHero from "@/assets/ats-hero.jpg";
 import atsRack from "@/assets/ats-rack.jpg";
 import atsPack2 from "@/assets/ats-pack-2.jpg";
-import storefrontDesktop from "@/assets/services/storefront-product-desktop.jpg";
-import storefrontDesktopSm from "@/assets/services/storefront-product-desktop-sm.jpg";
-import storefrontMobile from "@/assets/services/storefront-product-mobile.jpg";
-import storefrontMobileSm from "@/assets/services/storefront-product-mobile-sm.jpg";
+import storefrontCarmine from "@/assets/services/storefront-ailleurs-carmine.jpg";
+import storefrontCarmineSm from "@/assets/services/storefront-ailleurs-carmine-sm.jpg";
+import storefrontLanding from "@/assets/services/storefront-ailleurs-landing.jpg";
+import storefrontLandingSm from "@/assets/services/storefront-ailleurs-landing-sm.jpg";
+import storefrontErasedMobile from "@/assets/services/storefront-erased-mobile.jpg";
+import storefrontErasedMobileSm from "@/assets/services/storefront-erased-mobile-sm.jpg";
 import storefrontErased from "@/assets/services/storefront-erased-launch.jpg";
 import storefrontErasedSm from "@/assets/services/storefront-erased-launch-sm.jpg";
-import storefrontIphone from "@/assets/services/storefront-iphone-miloo.jpg";
-import plates from "@/assets/portfolio/erased/location-plates.jpg";
-import platesSm from "@/assets/portfolio/erased/location-plates-sm.jpg";
+import storefrontPrelaunch from "@/assets/services/storefront-ailleurs-prelaunch-mobile.jpg";
+import storefrontPrelaunchSm from "@/assets/services/storefront-ailleurs-prelaunch-mobile-sm.jpg";
+import { ERASED_METHOD, erasedMethodCard } from "./erasedMethod";
 
 export type ServiceId = "creative-production" | "brand-art-direction" | "digital-experiences" | "ai-solutions";
 
@@ -40,8 +42,15 @@ export interface Service {
   summary: string;
   deliverables: string[];
   value: string;
-  /** Lead visual, also used by the homepage card and the menu preview. */
+  /** Lead visual, also used by the menu preview (and the homepage card unless `homeVisuals` is set). */
   visual: ServiceVisual;
+  /**
+   * Homepage card media when it should differ from the lead visual. One image
+   * fills the card; two or more are shown whole, side by side, never cropped.
+   */
+  homeVisuals?: ServiceVisual[];
+  /** Step-by-step process breakdown shown on /services in place of the lead visual. */
+  breakdown?: { title: string; subtitle: string; steps: ServiceVisual[] };
   /** Supporting visuals. */
   gallery: ServiceVisual[];
   /** Relevant work. `status` is shown so released and in-development work are never confused. */
@@ -167,23 +176,35 @@ export const SERVICES: Service[] = [
     value:
       "A site that carries the brand's story through to the checkout, and that a small team can keep running: structured content, fast pages, and templates that make the next launch easier than the last.",
     visual: {
-      src: storefrontDesktop,
-      srcSmall: storefrontDesktopSm,
-      width: 1440,
+      src: storefrontCarmine,
+      srcSmall: storefrontCarmineSm,
+      width: 1600,
       smallWidth: 800,
-      alt: "ARTTEESHOW. product page for the AILLEURS. tee: product image, edition details, colour and size options, add to bag",
-      ratio: "16/10",
-      label: "Live website · ARTTEESHOW. product page (Shopify)",
+      alt: "ARTTEESHOW. product page for the AILLEURS. tee in Carmine: lifestyle photograph, limited-edition counter, colour and size options, garment specifications and add to bag",
+      ratio: "1600/1003",
+      label: "Live website · AILLEURS. product page (Shopify)",
     },
+    homeVisuals: [
+      {
+        src: storefrontLanding,
+        srcSmall: storefrontLandingSm,
+        width: 1600,
+        smallWidth: 800,
+        alt: "ARTTEESHOW. AILLEURS. landing page on desktop: the character climbing out of a Paris Métro station beside the AILLEURS title and a Shop the tee button",
+        ratio: "1600/1003",
+        label: "Live website · AILLEURS. landing page",
+        focus: "50% 50%",
+      },
+    ],
     gallery: [
       {
-        src: storefrontMobile,
-        srcSmall: storefrontMobileSm,
+        src: storefrontErasedMobile,
+        srcSmall: storefrontErasedMobileSm,
         width: 780,
         smallWidth: 390,
-        alt: "ARTTEESHOW. AILLEURS. product page on a phone",
-        ratio: "1170/2532",
-        label: "Live website · the same product page on mobile",
+        alt: "ARTTEESHOW. ERASED sweatshirt product page on a phone: three models in the three colourways, the edition of 25 and the limited-edition counter",
+        ratio: "1284/2478",
+        label: "Live website · ERASED product page on mobile",
       },
       {
         src: storefrontErased,
@@ -195,10 +216,13 @@ export const SERVICES: Service[] = [
         label: "Live website · ERASED launch page",
       },
       {
-        src: storefrontIphone,
-        alt: "ARTTEESHOW. homepage on an iPhone, introducing the artist Miloo",
-        ratio: "1284/2778",
-        label: "Live website · artist spotlight on iPhone",
+        src: storefrontPrelaunch,
+        srcSmall: storefrontPrelaunchSm,
+        width: 780,
+        smallWidth: 390,
+        alt: "ARTTEESHOW. AILLEURS. pre-launch page on a phone, before the drop: drop date, countdown and an email notification form",
+        ratio: "780/1688",
+        label: "Live website · AILLEURS. pre-launch experience on mobile (before the drop)",
       },
     ],
     work: [
@@ -206,7 +230,7 @@ export const SERVICES: Service[] = [
       { label: "Case Study 002: Dè Tha Dol?", href: "/case-study/de-tha-dol", status: "Case study" },
       { label: "This website and its EXPLORE THE STUDIO. menu", href: "/", status: "Live" },
     ],
-    note: "The screenshots are of the live ARTTEESHOW. store. The menu you can open at the top of this page is part of the same practice.",
+    note: "The screenshots are of the live ARTTEESHOW. store. The pre-launch page is shown as it looked before the AILLEURS. drop; its countdown is no longer running. The menu you can open at the top of this page is part of the same practice.",
     interest: "web",
     cta: "Discuss a website",
     legacyAnchors: [],
@@ -226,12 +250,13 @@ export const SERVICES: Service[] = [
       "Practical AI integration and consultancy",
     ],
     value:
-      "Clear, honest advice and working prototypes before any commitment, so decisions are made on something you can try rather than on a promise.",
-    visual: {
-      ...project("erased").chapters![2].media![0],
-      src: plates,
-      srcSmall: platesSm,
-      label: "Creative production system · the ERASED film's look reference and location plates",
+      "Clear, honest advice and working prototypes before any commitment, so decisions are made on something you can try rather than on a promise. The ERASED breakdown below shows the kind of structure that brings: artwork, script, cast and locations fixed before a single frame is generated.",
+    visual: { ...erasedMethodCard("the-locations"), label: "Creative production system · the ERASED film's look reference and location plates" },
+    homeVisuals: [erasedMethodCard("the-cast"), erasedMethodCard("the-locations")].map((c) => ({ ...c, label: c.caption! })),
+    breakdown: {
+      title: "How ERASED was made.",
+      subtitle: "From original artwork to finished film.",
+      steps: ERASED_METHOD.map((c) => ({ ...c, label: c.caption! })),
     },
     gallery: [],
     work: [

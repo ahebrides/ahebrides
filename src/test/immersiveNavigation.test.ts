@@ -15,7 +15,7 @@ describe("Navigation registry", () => {
     expect(SITE_NAVIGATION.map((d) => d.label)).toEqual([
       "Home", "About", "Portfolio", "Motion", "Case Studies", "Services", "The Index", "Contact",
     ]);
-    expect(SITE_NAVIGATION.find((d) => d.id === "the-index")?.note).toBe("Coming soon");
+    expect(SITE_NAVIGATION.find((d) => d.id === "the-index")?.note).toBe("Creative archive");
     expect(SITE_NAVIGATION.find((d) => d.id === "motion")?.note).toBe("In construction");
   });
 
@@ -79,14 +79,14 @@ describe("Header and THE INDEX. holding page", () => {
     }
   });
 
-  it("publishes /the-index as a noindex holding page outside the sitemap", () => {
+  it("publishes /the-index as an indexable creative archive in the sitemap", () => {
     const html = read("the-index.html");
-    expect(html).toContain('<meta name="robots" content="noindex, follow" />');
-    expect(html).toContain("A different way to explore the work.");
-    expect(html).toContain("Films. Art. Ideas. Experiments. Connections.");
-    expect(html).toContain("An evolving creative archive from A.HEBRIDES.");
-    expect(html).toContain("Coming soon.");
-    expect(html).toContain('href="/portfolio"');
-    expect(read("sitemap.xml")).not.toContain("/the-index");
+    expect(html).toContain('<meta name="robots" content="index, follow" />');
+    expect(html).toContain("THE INDEX.");
+    expect(html).toContain("Everything starts somewhere. Everything connects.");
+    expect(html).not.toContain("Coming soon.");
+    expect(html).toContain('"@type":"CollectionPage"');
+    expect(html).toContain('href="/portfolio#erased"');
+    expect(read("sitemap.xml")).toContain("<loc>https://ahebrides.co.uk/the-index</loc>");
   });
 });

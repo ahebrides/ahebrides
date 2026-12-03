@@ -7,9 +7,11 @@ import FooterSection from "@/components/FooterSection";
 import { PrimaryCta, SecondaryCta } from "@/components/EnquiryCta";
 import ProjectSection from "@/components/portfolio/ProjectSection";
 import { StatusBadge } from "@/components/portfolio/ProjectParts";
+import UpcomingTeaser from "@/components/portfolio/UpcomingTeaser";
 import {
   PORTFOLIO_CATEGORIES,
   PUBLISHED_PROJECTS,
+  UPCOMING_PROJECTS,
   enquiryHref,
   type PortfolioCategory,
   type PortfolioProject,
@@ -93,6 +95,20 @@ const Portfolio = () => {
                   </li>
                 ))}
               </ol>
+              {UPCOMING_PROJECTS.map((u) => (
+                <Link
+                  key={u.slug}
+                  to={{ hash: u.slug }}
+                  onClick={() => setFilter("all")}
+                  className="group flex items-center gap-4 py-3 border-b border-border border-dashed hover:bg-secondary/60 transition-colors"
+                >
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-accent w-6">Next</span>
+                  <span className="flex-1 text-foreground/70 font-medium tracking-tight">
+                    {u.title} {u.subtitle}
+                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">Coming soon</span>
+                </Link>
+              ))}
             </nav>
           </div>
         </section>
@@ -135,6 +151,19 @@ const Portfolio = () => {
             className={`scroll-mt-14 border-b border-border/60 ${i % 2 === 1 ? "bg-secondary" : "bg-background"}`}
           >
             <ProjectSection project={project} />
+          </section>
+        ))}
+
+        {/* UPCOMING: teasers, not counted with the published projects */}
+        {UPCOMING_PROJECTS.map((u) => (
+          <section
+            key={u.slug}
+            id={u.slug}
+            aria-labelledby={`${u.slug}-title`}
+            hidden={filter !== "all" && !u.categories.includes(filter)}
+            className="scroll-mt-14 border-b border-border/60 bg-background"
+          >
+            <UpcomingTeaser project={u} />
           </section>
         ))}
 

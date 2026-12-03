@@ -13,6 +13,7 @@ export interface RouteSeoMeta {
 import { PUBLISHED_PROJECTS, STATUS_LABEL } from "@/data/portfolio";
 import { MOTION_FILMS } from "@/data/motion";
 import { SERVICES } from "@/data/services";
+import { ARCHIVE_ENTITIES } from "@/data/creativeIndex";
 
 export const SITE_URL = "https://ahebrides.co.uk";
 
@@ -318,20 +319,41 @@ const MOTION_ROUTE: RouteSeoMeta = {
   },
 };
 
-/** THE INDEX.: holding page for a future project. Same treatment as /motion. */
+/** THE INDEX.: the interactive creative archive. */
 const THE_INDEX_ROUTE: RouteSeoMeta = {
   path: "/the-index",
-  title: "The Index | Coming Soon | A.HEBRIDES.",
+  title: "THE INDEX. | Creative Archive | A.HEBRIDES.",
   description:
-    "THE INDEX.: a different way to explore the work of A.HEBRIDES. Films, art, ideas, experiments and connections. Coming soon.",
+    "THE INDEX.: an evolving archive of films, artworks, campaigns, characters, environments and ideas by A.HEBRIDES. Explore the connections behind the work.",
   canonical: `${SITE_URL}/the-index`,
-  robots: "noindex, follow",
+  robots: "index, follow",
   ogType: "website",
-  ogImage: `${SITE_URL}/og/portfolio.jpg`,
-  ogImageAlt: "THE INDEX. by A.HEBRIDES.",
+  ogImage: `${SITE_URL}/og/the-index.jpg`,
+  ogImageAlt: "THE INDEX. by A.HEBRIDES.: the creative archive, with the studio at the centre and the projects around it",
   jsonLd: {
     "@context": "https://schema.org",
-    "@graph": [ORGANIZATION_SCHEMA],
+    "@graph": [
+      ORGANIZATION_SCHEMA,
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/the-index#archive`,
+        url: `${SITE_URL}/the-index`,
+        name: "THE INDEX.",
+        description: "An evolving archive of films, artworks, campaigns, characters, environments and ideas by A.HEBRIDES.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": ORGANIZATION_SCHEMA["@id"] },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: ARCHIVE_ENTITIES.filter((e) => e.type !== "studio").length,
+          itemListElement: ARCHIVE_ENTITIES.filter((e) => e.type !== "studio" && e.href).map((e, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: e.title,
+            url: `${SITE_URL}${e.href}`,
+          })),
+        },
+      },
+    ],
   },
 };
 

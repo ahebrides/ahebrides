@@ -176,3 +176,30 @@
     .menu-icon__line { transition: none; }
   }
 }
+
+/* THE INDEX. archive map */
+@layer components {
+  .archive-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 96px 96px;
+    background-position: center center;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .archive-explore svg line { stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .archive-node-frame {
+    background: hsl(var(--secondary));
+    box-shadow: 0 0 0 1px hsl(var(--border));
+    transition: box-shadow 0.2s ease;
+  }
+  /* With WebGL the images are drawn on the canvas underneath: frames become windows. */
+  .archive-explore[data-gl] .archive-node-frame { background: transparent; }
+  .archive-node:hover .archive-node-frame { box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.7); }
+  .archive-node.is-selected .archive-node-frame { box-shadow: 0 0 0 1px hsl(var(--accent)); }
+  .archive-tile { background: hsl(var(--background)); }
+  .archive-sheet[data-state="open"] { animation: explore-rise 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    .archive-sheet[data-state="open"] { animation-duration: 0.01ms !important; }
+  }
+}

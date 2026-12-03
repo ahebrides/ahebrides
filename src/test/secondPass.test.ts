@@ -149,7 +149,7 @@ describe("Second pass: navigation and Motion", () => {
     expect(html).toContain("In construction");
     expect(html).toContain("Stories in motion. Ideas brought to life.");
     expect(read("sitemap.xml")).not.toContain("/motion");
-    for (const route of ROUTE_SEO_LIST.filter((r) => r.path !== "/motion" && r.path !== "/the-index")) {
+    for (const route of ROUTE_SEO_LIST.filter((r) => r.path !== "/motion")) {
       expect(isIndexable(route), route.path).toBe(true);
       expect(read(PAGES[route.path])).toContain('<meta name="robots" content="index, follow" />');
     }
