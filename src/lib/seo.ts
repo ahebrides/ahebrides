@@ -205,7 +205,7 @@ const PORTFOLIO_ROUTE: RouteSeoMeta = {
   path: "/portfolio",
   title: "Portfolio | AI Filmmaking, Fashion Campaigns & Creative Direction | A.HEBRIDES.",
   description:
-    "Selected works from A.HEBRIDES.: cinematic fashion campaigns, artist collaborations, a Gaelic community film and original cinematic projects, directed by Laurent B. from the Outer Hebrides.",
+    "Selected works from A.HEBRIDES.: the AILLEURS. fashion film with artist Miloo, cinematic fashion campaigns, a Gaelic community film and original series in development, directed by Laurent B.",
   canonical: `${SITE_URL}/portfolio`,
   robots: "index, follow",
   ogType: "website",

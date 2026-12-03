@@ -25,8 +25,9 @@ const Portfolio = () => {
   // Server render always uses "all", so every project is in the prerendered HTML.
   const [filter, setFilter] = useState<Filter>("all");
 
-  const featured = PUBLISHED_PROJECTS.filter((p) => p.layout !== "notes");
-  const originals = PUBLISHED_PROJECTS.filter((p) => p.layout === "notes");
+  const isOriginal = (p: PortfolioProject) => p.categories.includes("original");
+  const featured = PUBLISHED_PROJECTS.filter((p) => !isOriginal(p));
+  const originals = PUBLISHED_PROJECTS.filter(isOriginal);
   const visibleCount = PUBLISHED_PROJECTS.filter((p) => matches(p, filter)).length;
   const activeLabel = PORTFOLIO_CATEGORIES.find((c) => c.id === filter)?.label;
 
@@ -116,31 +117,35 @@ const Portfolio = () => {
         ))}
 
         {originals.length > 0 && (
-          <section
-            aria-labelledby="originals-title"
-            hidden={!originals.some((p) => matches(p, filter))}
-            className="px-6 md:px-16 py-24 md:py-32 bg-secondary fade-in-section"
-          >
-            <div className="max-w-6xl mx-auto">
-              <div className="max-w-3xl mb-16">
+          <>
+            <section
+              aria-labelledby="originals-title"
+              hidden={!originals.some((p) => matches(p, filter))}
+              className="px-6 md:px-16 pt-24 md:pt-32 pb-4 bg-secondary"
+            >
+              <div className="max-w-6xl mx-auto"><div className="max-w-3xl">
                 <p className="text-muted-foreground text-xs tracking-[0.3em] uppercase mb-4">Original Projects</p>
                 <h2 id="originals-title" className="heading-display text-foreground text-3xl md:text-5xl mb-6">
-                  Stories in development.
+                  Original stories, in the making.
                 </h2>
                 <p className="text-foreground/70 font-light text-lg leading-relaxed">
-                  Original cinematic work, developed independently. Shown here as projects in progress, not finished
-                  films. Visual development material will be added as it is ready to share.
+                  Alongside client and brand work, A.HEBRIDES. develops its own film and series projects. These are
+                  works in development and in production, not released films. Each is labelled with its current status.
                 </p>
-              </div>
-              <div className="grid md:grid-cols-2 gap-px bg-border">
-                {originals.map((project) => (
-                  <article key={project.slug} id={project.slug} hidden={!matches(project, filter)} className="scroll-mt-16">
-                    <ProjectSection project={project} />
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
+              </div></div>
+            </section>
+            {originals.map((project, i) => (
+              <section
+                key={project.slug}
+                id={project.slug}
+                aria-label={project.title}
+                hidden={!matches(project, filter)}
+                className={`scroll-mt-16 border-b border-border/60 ${i % 2 === 0 ? "bg-secondary" : "bg-background"}`}
+              >
+                <ProjectSection project={project} />
+              </section>
+            ))}
+          </>
         )}
 
         {/* COMMERCIAL INVITATION */}

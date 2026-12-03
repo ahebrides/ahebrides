@@ -7,28 +7,40 @@ import {
   type PortfolioProject,
 } from "@/data/portfolio";
 
-/** Image at its native aspect ratio, lazy-loaded, with an optional mono caption. */
+/** Image at its native aspect ratio, lazy-loaded, responsive, with an optional mono caption. */
 export const MediaFrame = ({
   image,
   eager = false,
+  sizes = "(min-width: 768px) 50vw, 100vw",
+  fill = false,
   className = "",
 }: {
   image: PortfolioImage;
   eager?: boolean;
+  /** Layout width hint for the browser's srcset choice. */
+  sizes?: string;
+  /** Fill the parent's height (parent sets the frame); crops with `image.focus`. */
+  fill?: boolean;
   className?: string;
 }) => {
-  const [w, h] = image.ratio.split("/").map(Number);
+  const [rw, rh] = image.ratio.split("/").map(Number);
+  const srcSet =
+    image.srcSmall && image.smallWidth && image.width
+      ? `${image.srcSmall} ${image.smallWidth}w, ${image.src} ${image.width}w`
+      : undefined;
   return (
     <figure className={className}>
       <img
         src={image.src}
+        srcSet={srcSet}
+        sizes={srcSet ? sizes : undefined}
         alt={image.alt}
-        width={w}
-        height={h}
+        width={image.width ?? rw}
+        height={image.width ? Math.round((image.width * rh) / rw) : rh}
         loading={eager ? undefined : "lazy"}
         decoding="async"
-        style={{ aspectRatio: image.ratio }}
-        className="w-full h-auto object-cover"
+        style={{ aspectRatio: fill ? undefined : image.ratio, objectPosition: image.focus }}
+        className={fill ? "w-full h-full object-cover" : "w-full h-auto object-cover"}
       />
       {image.caption && (
         <figcaption className="text-xs font-mono text-muted-foreground/70 mt-2">{image.caption}</figcaption>
@@ -56,12 +68,18 @@ export const FilmPoster = ({ film }: { film: PortfolioFilm }) => {
       >
         <img
           src={film.poster.src}
+          srcSet={
+            film.poster.srcSmall && film.poster.smallWidth && film.poster.width
+              ? `${film.poster.srcSmall} ${film.poster.smallWidth}w, ${film.poster.src} ${film.poster.width}w`
+              : undefined
+          }
+          sizes="320px"
           alt={film.poster.alt}
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        <span className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+        <span className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors flex items-start justify-end p-3">
           <span className="inline-flex items-center gap-2 px-4 py-2 bg-background/90 text-foreground border border-border text-xs font-mono uppercase tracking-wider">
             <span aria-hidden="true">▶</span> Watch film <span aria-hidden="true">↗</span>
           </span>
@@ -93,18 +111,29 @@ export const ProjectHeader = ({ project, large = false }: { project: PortfolioPr
   <header className="mb-10 md:mb-12">
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
       <span className="text-muted-foreground text-xs tracking-[0.3em] uppercase">Project {project.number}</span>
+      {project.classification && (
+        <span className="text-muted-foreground/70 text-xs tracking-[0.2em] uppercase">{project.classification}</span>
+      )}
       {project.context && (
         <span className="text-muted-foreground/70 text-xs tracking-[0.2em] uppercase">{project.context}</span>
       )}
       <StatusBadge project={project} />
     </div>
+    {project.subtitle && (
+      <p className="text-foreground/70 text-xs md:text-sm tracking-[0.3em] uppercase mb-4">{project.subtitle}</p>
+    )}
     <h2
       className={`heading-display text-foreground leading-[0.9] mb-4 ${
         large ? "text-5xl md:text-8xl lg:text-9xl" : "text-4xl md:text-6xl"
       }`}
     >
-      {project.title}
+      <span className={/[a-z]/.test(project.title) ? "as-written" : undefined}>{project.title}</span>
     </h2>
+    {project.tagline && (
+      <p className="text-foreground text-2xl md:text-4xl font-light tracking-tight leading-snug mb-4 max-w-3xl">
+        {project.tagline}
+      </p>
+    )}
     <p className="text-accent text-sm md:text-base font-light tracking-wide">{project.discipline}</p>
   </header>
 );
@@ -116,6 +145,20 @@ export const ProjectNotes = ({ project }: { project: PortfolioProject }) => (
       <div>
         <h3 className="text-muted-foreground text-xs tracking-[0.25em] uppercase mb-2">Objective</h3>
         <p className="text-foreground/70 font-light leading-relaxed">{project.objective}</p>
+      </div>
+    )}
+
+    {project.facts && project.facts.length > 0 && (
+      <div>
+        <h3 className="text-muted-foreground text-xs tracking-[0.25em] uppercase mb-3">Specification</h3>
+        <dl className="text-sm space-y-1">
+          {project.facts.map((f) => (
+            <div key={f.label} className="flex flex-wrap gap-x-3">
+              <dt className="text-muted-foreground font-light">{f.label}</dt>
+              <dd className="text-foreground">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     )}
 
@@ -160,9 +203,15 @@ export const ProjectNotes = ({ project }: { project: PortfolioProject }) => (
 
     {project.commercialRelevance && (
       <div className="border-l-2 border-accent pl-6">
-        <h3 className="text-muted-foreground text-xs tracking-[0.25em] uppercase mb-2">For your business</h3>
+        <h3 className="text-muted-foreground text-xs tracking-[0.25em] uppercase mb-2">
+          {project.relevanceHeading ?? "For your business"}
+        </h3>
         <p className="text-foreground/80 font-light leading-relaxed text-sm">{project.commercialRelevance}</p>
       </div>
+    )}
+
+    {project.disclaimer && (
+      <p className="text-[11px] font-mono text-muted-foreground/80 leading-relaxed">{project.disclaimer}</p>
     )}
 
     <div className="flex flex-col gap-3 pt-2">

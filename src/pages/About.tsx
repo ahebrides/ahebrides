@@ -200,6 +200,7 @@ const About = () => {
                       { label: "Case Study 002", title: "Dè Tha Dol?", to: "/case-study/de-tha-dol" },
                       { label: "Portfolio", title: "Heavy Duty Remaster", to: "/portfolio#heavy-duty-remaster" },
                       { label: "Portfolio", title: "Ōsaka Six", to: "/portfolio#osaka-six" },
+                      { label: "Portfolio", title: "AILLEURS. × Miloo", to: "/portfolio#ailleurs" },
                     ].map((item) => (
                       <Link key={item.to} to={item.to} className="group flex items-center justify-between gap-6 bg-secondary p-6 hover:bg-background transition-colors">
                         <span>
@@ -285,19 +286,23 @@ const About = () => {
                     {
                       title: "THE COUNTER.",
                       slug: "the-counter",
-                      body: "An original cinematic project drawn from my years in hospitality. The realities of an industry I know from the inside.",
+                      status: "Original series · In development",
+                      body: "A character-driven drama drawn from my years in hospitality. People, pressure and the business of keeping it all together.",
                     },
                     {
                       title: "NPCs.",
                       slug: "npcs",
-                      body: "An experimental universe inspired by open-world video games, character-driven comedy and everyday absurdity.",
+                      status: "Original mini-series · In production",
+                      body: "A crime comedy inspired by open-world video games, set in the fictional coastal community of Key Lento.",
                     },
                   ].map((p) => (
                     <div key={p.slug} className="bg-secondary p-8 md:p-12">
                       <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 border border-border text-muted-foreground mb-6">
-                        Status: In development
+                        Status: {p.status}
                       </span>
-                      <h3 className="heading-display text-foreground text-2xl md:text-3xl mb-4">{p.title}</h3>
+                      <h3 className="heading-display text-foreground text-2xl md:text-3xl mb-4">
+                        <span className={/[a-z]/.test(p.title) ? "as-written" : undefined}>{p.title}</span>
+                      </h3>
                       <p className="text-foreground/70 font-light leading-relaxed mb-8">{p.body}</p>
                       <Link to={`/portfolio#${p.slug}`} className="text-accent text-sm tracking-widest uppercase hover:text-accent/80 transition-colors">
                         In the portfolio →

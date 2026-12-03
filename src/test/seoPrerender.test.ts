@@ -66,7 +66,8 @@ describe("SEO, Prerendering & Crawlability", () => {
     expect(html).toContain("Art you can wear.");
     expect(html).toContain("From creative experiments to practical solutions.");
     expect(html).toContain("Stories worth telling.");
-    expect(html).toContain("Status: In development");
+    expect(html).toContain("Original series · In development");
+    expect(html).toContain("Original mini-series · In production");
     expect(html).toContain("LET&#x27;S BUILD SOMETHING.");
     expect(html).toContain('href="/portfolio"');
     expect(html).toContain('href="/#contact"');
@@ -94,6 +95,26 @@ describe("SEO, Prerendering & Crawlability", () => {
     expect(html).toContain("Your business. Your story. A different way to tell it.");
     expect(html).toContain('"@type":"CollectionPage"');
     expect(html).toContain('"@type":"VideoObject"');
+  });
+
+  it("presents AILLEURS., THE COUNTER. and NPCs. accurately without JS", () => {
+    const html = fs.readFileSync(path.join(distDir, "portfolio.html"), "utf-8");
+    // AILLEURS.: artist credit, released film link, both colourways
+    expect(html).toContain("An artwork. A character. A city.");
+    expect(html).toContain("Miloo (@miloo_inside)");
+    expect(html).toContain("It is not AI-generated.");
+    expect(html).toContain('href="https://www.instagram.com/art_tee_show/reel/DgXBpxvIFoI/"');
+    expect(html).toContain("White, Carmine Red");
+    // THE COUNTER.: series framing and honest status
+    expect(html).toContain("An A.HEBRIDES. Original Series");
+    expect(html).toContain("Behind every service, there&#x27;s another story.");
+    expect(html).toContain("No pilot, teaser or episode has been released.");
+    // NPCs.: in production, independence disclaimer
+    expect(html).toContain("Episode 001: Grand Theft Apparel.");
+    expect(html).toContain("In production");
+    expect(html).toContain("not affiliated with, endorsed by or connected to any video game publisher");
+    // No obsolete promotional dates or third-party franchise names
+    expect(html).not.toMatch(/coming (this fall|2026)|premiere|fall 2025|Leonida|Rockstar|\bGTA\b/i);
   });
 
   it("never publishes unreleased or asset-less projects", () => {

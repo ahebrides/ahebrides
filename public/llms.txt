@@ -17,14 +17,16 @@
 - [About Laurent B.](https://ahebrides.co.uk/about): First-party biography. Laurent B. is a French-born creative director, AI filmmaker and independent entrepreneur based in Stornoway, Outer Hebrides, Scotland. He has lived in the UK for around 15 years and spent around 25 years in hospitality, including management, before founding ARTTEESHOW. and A.HEBRIDES.
 - Earlier independent projects: DCMarvelFr (an early creative project) and Brekky Backpack (a travel and backpacking project, not a podcast).
 - Laurent B. and A.HEBRIDES. have no association with podcasts, NFTs or Web3 ventures.
-- Original cinematic projects in development (not released): THE COUNTER. and NPCs.
+- Original projects (not released): THE COUNTER. (original series, in development) and NPCs. (original mini-series, Episode 001 in production).
 
 ## Portfolio
 - [Selected Works](https://ahebrides.co.uk/portfolio): Films, fashion campaigns, editorial imagery and original projects.
+- [AILLEURS.](https://ahebrides.co.uk/portfolio#ailleurs): ARTTEESHOW. collaboration with French collage artist Miloo (@miloo_inside). A released AI-assisted fashion film set in Paris, an editorial campaign and a limited-edition tee in White and Carmine Red. The original collage is Miloo's physical artwork, not AI-generated.
 - [Heavy Duty Remaster](https://ahebrides.co.uk/portfolio#heavy-duty-remaster): ARTTEESHOW. collection campaign and fashion editorial.
 - [Ōsaka Six](https://ahebrides.co.uk/portfolio#osaka-six): ARTTEESHOW. collection featuring original artwork by Kazuhiro Miyagawa.
 - [Dè Tha Dol?](https://ahebrides.co.uk/portfolio#de-tha-dol): Gaelic community campaign and 34-second community film.
-- [THE COUNTER.](https://ahebrides.co.uk/portfolio#the-counter) and [NPCs.](https://ahebrides.co.uk/portfolio#npcs): original cinematic projects, in development.
+- [THE COUNTER.](https://ahebrides.co.uk/portfolio#the-counter): an A.HEBRIDES. original series, a character-driven psychological drama informed by 25 years in hospitality. In development; nothing released; no funding secured.
+- [NPCs.](https://ahebrides.co.uk/portfolio#npcs): an A.HEBRIDES. original crime-comedy mini-series set in the fictional coastal community of Key Lento. Episode 001, Grand Theft Apparel, is in production and unreleased. Independent; not affiliated with any video game publisher.
 
 ## Published Case Studies
 - [Case Study 001: ARTTEESHOW.](https://ahebrides.co.uk/case-study/artteeshow): Building a story-first wearable art brand in the Outer Hebrides, combining AI campaign production, packaging, and Shopify e-commerce.

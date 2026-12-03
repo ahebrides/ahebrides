@@ -75,6 +75,11 @@
     text-transform: uppercase;
   }
 
+  /* Preserve a name's own casing (e.g. "NPCs.") inside uppercase display styles. */
+  .as-written {
+    text-transform: none;
+  }
+
   .fade-in-section {
     opacity: 0;
     transform: translateY(20px);

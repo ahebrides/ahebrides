@@ -1,5 +1,6 @@
 import type { PortfolioProject } from "@/data/portfolio";
 import { FilmPoster, MediaFrame, ProjectHeader, ProjectNotes } from "./ProjectParts";
+import FeatureLayout from "./FeatureLayout";
 
 /**
  * Each layout is a different editorial composition so the page has rhythm
@@ -144,6 +145,8 @@ const ProjectSection = ({ project }: { project: PortfolioProject }) => {
       return <FilmLayout project={project} />;
     case "notes":
       return <NotesLayout project={project} />;
+    case "feature":
+      return <FeatureLayout project={project} />;
   }
 };
 
