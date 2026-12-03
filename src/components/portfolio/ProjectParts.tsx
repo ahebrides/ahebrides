@@ -6,6 +6,7 @@ import {
   type PortfolioImage,
   type PortfolioProject,
 } from "@/data/portfolio";
+import { formatFilmDate } from "@/data/motion";
 
 /** Image at its native aspect ratio, lazy-loaded, responsive, with an optional mono caption. */
 export const MediaFrame = ({
@@ -54,10 +55,10 @@ export const MediaFrame = ({
  * embedded or autoplayed, so the page downloads nothing until a visitor
  * chooses to watch. Vertical films stay vertical.
  */
-export const FilmPoster = ({ film }: { film: PortfolioFilm }) => {
+export const FilmPoster = ({ film, className }: { film: PortfolioFilm; className?: string }) => {
   const vertical = film.orientation === "vertical";
   return (
-    <figure className={vertical ? "w-full max-w-[320px]" : "w-full"}>
+    <figure className={className ?? (vertical ? "w-full max-w-[320px]" : "w-full")}>
       <a
         href={film.watchUrl}
         target="_blank"
@@ -88,7 +89,7 @@ export const FilmPoster = ({ film }: { film: PortfolioFilm }) => {
       <figcaption className="mt-3 space-y-1">
         <span className="block text-foreground text-sm font-medium">{film.title}</span>
         <span className="block text-[11px] font-mono text-muted-foreground">
-          {[film.durationLabel, `On ${film.platform}`].filter(Boolean).join(" · ")}
+          {[film.durationLabel, formatFilmDate(film.uploadDate), `On ${film.platform}`].filter(Boolean).join(" · ")}
         </span>
         <span className="block text-muted-foreground text-xs font-light leading-relaxed pt-1">{film.description}</span>
       </figcaption>

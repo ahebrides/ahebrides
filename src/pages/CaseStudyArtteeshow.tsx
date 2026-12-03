@@ -1,7 +1,21 @@
-import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useFadeIn } from "@/hooks/useFadeIn";
 import FooterSection from "@/components/FooterSection";
+import SiteNav from "@/components/SiteNav";
+import TheIndex, { type IndexItem } from "@/components/the-index/TheIndex";
+import ContentsList from "@/components/the-index/ContentsList";
+import { useScrollToHash } from "@/hooks/useScrollToHash";
+
+const CHAPTERS: IndexItem[] = [
+  { id: "the-brand", number: "01", label: "The Brand" },
+  { id: "manifesto", number: "02", label: "Creative Manifesto" },
+  { id: "the-work", number: "03", label: "The Work" },
+  { id: "the-experience", number: "04", label: "The Experience" },
+  { id: "beyond-clothing", number: "05", label: "Beyond Clothing" },
+  { id: "the-proof", number: "06", label: "The Proof" },
+  { id: "for-you", number: "07", label: "What This Means for You" },
+  { id: "lets-build", number: "08", label: "Let's Build Something" },
+];
 
 import atsHero from "@/assets/ats-hero.jpg";
 import atsRack from "@/assets/ats-rack.jpg";
@@ -15,39 +29,25 @@ const CaseStudyArtteeshow = () => {
   const containerRef = useFadeIn();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  useScrollToHash();
 
-  const handleCTA = () => {
-    navigate("/");
-    setTimeout(() => {
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-  };
+  const handleCTA = () => navigate({ pathname: "/", hash: "contact" });
 
   return (
     <div ref={containerRef} className="bg-background">
 
       {/* Back link */}
-      <header>
-        <nav aria-label="Case study navigation" className="px-6 md:px-16 pt-8 pb-4 flex flex-wrap justify-between items-center gap-4 border-b border-border/40">
-          <Link
-            to="/"
-            className="text-muted-foreground text-xs tracking-[0.25em] uppercase hover:text-foreground transition-colors"
-          >
-            ← Back to Home
-          </Link>
-          <Link
-            to="/case-study/de-tha-dol"
-            className="text-muted-foreground text-xs tracking-[0.25em] uppercase hover:text-foreground transition-colors"
-          >
-            Case Study 002: DÈ THA DOL? →
-          </Link>
-        </nav>
-      </header>
+      <SiteNav />
+      <div className="px-6 md:px-16 py-3 flex flex-wrap justify-between items-center gap-4 border-b border-border/40">
+        <Link to="/portfolio" className="text-muted-foreground text-xs tracking-[0.25em] uppercase hover:text-foreground transition-colors">
+          ← Portfolio
+        </Link>
+        <Link to="/case-study/de-tha-dol" className="text-muted-foreground text-xs tracking-[0.25em] uppercase hover:text-foreground transition-colors">
+          Case Study 002: DÈ THA DOL? →
+        </Link>
+      </div>
 
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <article>
 
       {/* HERO */}
@@ -61,6 +61,7 @@ const CaseStudyArtteeshow = () => {
         <p className="text-foreground/60 font-light text-lg md:text-xl max-w-2xl mb-12 leading-relaxed">
           Building original worlds through fashion, film and AI. From a remote Scottish island.
         </p>
+        <div className="max-w-3xl mb-12"><ContentsList items={CHAPTERS} /></div>
       </section>
 
       {/* Hero image, full bleed */}
@@ -72,9 +73,11 @@ const CaseStudyArtteeshow = () => {
         />
       </div>
 
+      <TheIndex title="Case Study 001" items={CHAPTERS} variant="bar" />
+
       {/* THE BRAND */}
       <div className="fade-in-section">
-        <section className="px-6 md:px-16 py-24 md:py-32">
+        <section id="the-brand" className="px-6 md:px-16 py-24 md:py-32">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
             <div>
               <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-8">
@@ -101,7 +104,7 @@ const CaseStudyArtteeshow = () => {
 
       {/* CREATIVE MANIFESTO */}
       <div className="fade-in-section">
-        <section className="bg-secondary px-6 md:px-16 py-24 md:py-32">
+        <section id="manifesto" className="bg-secondary px-6 md:px-16 py-24 md:py-32">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-12">
@@ -135,7 +138,7 @@ const CaseStudyArtteeshow = () => {
 
       {/* THE WORK */}
       <div className="fade-in-section">
-        <section className="px-6 md:px-16 py-24 md:py-32">
+        <section id="the-work" className="px-6 md:px-16 py-24 md:py-32">
           <div className="max-w-6xl mx-auto">
             <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-4">
               THE WORK.
@@ -175,7 +178,7 @@ const CaseStudyArtteeshow = () => {
 
       {/* THE EXPERIENCE */}
       <div className="fade-in-section">
-        <section className="px-6 md:px-16 pb-24 md:pb-32">
+        <section id="the-experience" className="px-6 md:px-16 pb-24 md:pb-32">
           <div className="max-w-6xl mx-auto">
             <p className="text-muted-foreground text-xs tracking-[0.3em] uppercase mb-4">
               Packaging
@@ -206,7 +209,7 @@ const CaseStudyArtteeshow = () => {
 
       {/* BEYOND CLOTHING */}
       <div className="fade-in-section">
-        <section className="bg-secondary px-6 md:px-16 py-24 md:py-32">
+        <section id="beyond-clothing" className="bg-secondary px-6 md:px-16 py-24 md:py-32">
           <div className="max-w-6xl mx-auto">
             <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-12">
               BEYOND<br />CLOTHING.
@@ -242,7 +245,7 @@ const CaseStudyArtteeshow = () => {
 
       {/* THE PROOF */}
       <div className="fade-in-section">
-        <section className="px-6 md:px-16 py-24 md:py-32">
+        <section id="the-proof" className="px-6 md:px-16 py-24 md:py-32">
           <div className="max-w-6xl mx-auto">
             <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-16">
               THE PROOF.
@@ -274,7 +277,7 @@ const CaseStudyArtteeshow = () => {
 
       {/* WHAT THIS MEANS FOR YOU */}
       <div className="fade-in-section">
-        <section className="bg-secondary px-6 md:px-16 py-24 md:py-32">
+        <section id="for-you" className="bg-secondary px-6 md:px-16 py-24 md:py-32">
           <div className="max-w-6xl mx-auto">
             <h2 className="heading-display text-foreground text-3xl md:text-5xl mb-8">
               WHAT THIS<br />MEANS FOR YOU.
@@ -301,7 +304,7 @@ const CaseStudyArtteeshow = () => {
 
       {/* CTA */}
       <div className="fade-in-section">
-        <section className="px-6 md:px-16 py-24 md:py-32 text-center">
+        <section id="lets-build" data-index-avoid className="px-6 md:px-16 py-24 md:py-32 text-center">
           <h2 className="heading-display text-foreground text-4xl md:text-7xl mb-6">
             LET'S BUILD<br />SOMETHING.
           </h2>

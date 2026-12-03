@@ -24,7 +24,6 @@ import osakaStore from "@/assets/artteeshow-1.jpeg";
 import osakaBaroque from "@/assets/artteeshow-2.jpg";
 import osakaFlatlay from "@/assets/artteeshow-3.jpg";
 import dtdHero from "@/assets/dtd/hero-poster.jpg";
-import dtdFilmCover from "@/assets/dtd/film-cover.jpg";
 import dtdModelReel from "@/assets/dtd/model-reel.jpg";
 import dtdKitchen from "@/assets/dtd/film-still-kitchen.jpg";
 import dtdRoad from "@/assets/dtd/film-still-road.jpg";
@@ -50,8 +49,6 @@ import cafeCarmine from "@/assets/portfolio/ailleurs/cafe-carmine.jpg";
 import cafeCarmineSm from "@/assets/portfolio/ailleurs/cafe-carmine-sm.jpg";
 import luxembourg from "@/assets/portfolio/ailleurs/luxembourg-carmine.jpg";
 import luxembourgSm from "@/assets/portfolio/ailleurs/luxembourg-carmine-sm.jpg";
-import filmPoster from "@/assets/portfolio/ailleurs/film-poster.jpg";
-import filmPosterSm from "@/assets/portfolio/ailleurs/film-poster-sm.jpg";
 import counterRain from "@/assets/portfolio/counter/rain-window.jpg";
 import counterRainSm from "@/assets/portfolio/counter/rain-window-sm.jpg";
 import counterCafe from "@/assets/portfolio/counter/cafe-morning.jpg";
@@ -80,6 +77,25 @@ import npcsMission from "@/assets/portfolio/npcs/mission-start.jpg";
 import npcsMissionSm from "@/assets/portfolio/npcs/mission-start-sm.jpg";
 import npcsPatrol from "@/assets/portfolio/npcs/continuity-patrol.jpg";
 import npcsPatrolSm from "@/assets/portfolio/npcs/continuity-patrol-sm.jpg";
+import erasedHero from "@/assets/portfolio/erased/hero-coast.jpg";
+import erasedHeroSm from "@/assets/portfolio/erased/hero-coast-sm.jpg";
+import erasedArtwork from "@/assets/portfolio/erased/artwork-card.jpg";
+import erasedArtworkSm from "@/assets/portfolio/erased/artwork-card-sm.jpg";
+import erasedFront from "@/assets/portfolio/erased/garment-front.jpg";
+import erasedFrontSm from "@/assets/portfolio/erased/garment-front-sm.jpg";
+import erasedBack from "@/assets/portfolio/erased/garment-back.jpg";
+import erasedBackSm from "@/assets/portfolio/erased/garment-back-sm.jpg";
+import erasedCarriage from "@/assets/portfolio/erased/lookbook-carriage.jpg";
+import erasedCarriageSm from "@/assets/portfolio/erased/lookbook-carriage-sm.jpg";
+import erasedStudio from "@/assets/portfolio/erased/lookbook-studio.jpg";
+import erasedStudioSm from "@/assets/portfolio/erased/lookbook-studio-sm.jpg";
+import erasedTapstitch from "@/assets/portfolio/erased/tapstitch-submission.jpg";
+import erasedTapstitchSm from "@/assets/portfolio/erased/tapstitch-submission-sm.jpg";
+import erasedPlates from "@/assets/portfolio/erased/location-plates.jpg";
+import erasedPlatesSm from "@/assets/portfolio/erased/location-plates-sm.jpg";
+import erasedBackDetail from "@/assets/portfolio/erased/back-detail.jpg";
+import erasedBackDetailSm from "@/assets/portfolio/erased/back-detail-sm.jpg";
+import { getFilm, type PortfolioFilm } from "./motion";
 
 export type PortfolioCategory = "films" | "fashion" | "editorial" | "original";
 
@@ -137,22 +153,11 @@ export interface PortfolioChapter {
   lists?: { heading: string; items: string[] }[];
   /** Small annotation shown beside or under the chapter body. */
   note?: string;
+  /** Film shown by the "film" composition (defaults to the project's featured film). */
+  film?: PortfolioFilm;
 }
 
-export interface PortfolioFilm {
-  title: string;
-  description: string;
-  poster: PortfolioImage;
-  /** Where the film is actually hosted. Only verified, published URLs. */
-  watchUrl: string;
-  platform: string;
-  /** ISO 8601 duration, only when confirmed. */
-  duration?: string;
-  durationLabel?: string;
-  orientation: "vertical" | "horizontal";
-  /** ISO date, only when confirmed. */
-  uploadDate?: string;
-}
+export type { PortfolioFilm } from "./motion";
 
 export interface PortfolioCredit {
   role: string;
@@ -199,6 +204,8 @@ export interface PortfolioProject {
   disclaimer?: string;
   /** Heading for the professional-relevance note (defaults to "For your business"). */
   relevanceHeading?: string;
+  /** One-line classification used by compact previews (homepage Selected Work). */
+  previewLine?: string;
   /** Selects the editorial composition used to present the project. */
   layout: "collection" | "series" | "film" | "notes" | "feature";
   published: boolean;
@@ -359,20 +366,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         ],
       },
     ],
-    featuredFilm: {
-      title: "AILLEURS. Short film",
-      description:
-        "An AI-assisted short fashion film inspired by Ailleurs., an original collage by French artist Miloo, following a recurring character through everyday Paris.",
-      poster: {
-        ...img(filmPoster, filmPosterSm, 941, 472, "941/1672"),
-        alt: "AILLEURS. film poster: a cloud-shaped hole torn in dark paper above the title, Miloo × ARTTEESHOW.",
-        publicPath: "/media/ailleurs-film-poster.jpg",
-      },
-      watchUrl: "https://www.instagram.com/art_tee_show/reel/DgXBpxvIFoI/",
-      platform: "Instagram",
-      durationLabel: "9:16",
-      orientation: "vertical",
-    },
+    featuredFilm: getFilm("ailleurs-short-film"),
     facts: [
       { label: "Garment", value: "260GSM heavyweight cotton, oversized drop-shoulder fit" },
       { label: "Colourways", value: "White, Carmine Red" },
@@ -398,190 +392,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     commercialRelevance:
       "Interpreting another artist's vision and carrying it, intact, into a complete cinematic and commercial campaign: film, editorial, product and release.",
     cta: { label: "Bring your artwork or brand to the screen", interest: "film" },
+    previewLine: "Fashion film / Artist collaboration",
     layout: "feature",
     published: true,
   },
   {
-    slug: "heavy-duty-remaster",
-    number: "02",
-    title: "HEAVY DUTY REMASTER",
-    discipline: "Fashion Campaign · Creative Direction · Editorial",
-    categories: ["fashion", "editorial"],
-    context: "ARTTEESHOW.",
-    intro:
-      "A collection of eight heavyweight graphic tees, remastered under one visual language. The brief was never eight product shots. It was one campaign world that every garment could live inside.",
-    objective:
-      "Give a growing collection a consistent identity across street, studio and packaging, so each new piece reads as part of the same story.",
-    capabilities: [
-      "Collection art direction",
-      "Fashion editorial imagery",
-      "Campaign production",
-      "Garment presentation",
-      "Packaging and unboxing",
-    ],
-    heroImage: {
-      src: atsHero,
-      alt: "Model in a white Heavy Duty tee with a black heart print, leaning on a painted van lettered HEAVY DUTY",
-      ratio: "16/9",
-      publicPath: "/og/case-study-artteeshow.jpg",
-    },
-    images: [
-      { src: atsCastle, alt: "Olive Heavy Duty tee with black heart print under a leather jacket, in front of a Scottish castle", ratio: "571/1024", caption: "Location editorial" },
-      { src: atsWhiteTee, alt: "White heavyweight ARTTEESHOW. logo tee photographed against frosted glass", ratio: "571/1024", caption: "Studio editorial" },
-      { src: atsRain, alt: "Olive heavyweight graphic tee photographed at night in a rain-soaked brick alley", ratio: "682/1024", caption: "Night editorial" },
-    ],
-    developmentImages: [
-      { src: atsHeavyDuty, alt: "Alternate frame of the Heavy Duty van campaign", ratio: "16/9", caption: "Campaign frame" },
-      { src: atsPack1, alt: "Heavy Duty tee in a frosted bag with an ARTTEESHOW. hang tag", ratio: "824/1024", caption: "Packaging" },
-      { src: atsPack2, alt: "ARTTEESHOW. packaging flat lay with custom card", ratio: "824/1024", caption: "Packaging" },
-    ],
-    status: "released",
-    caseStudy: { label: "Case Study 001: ARTTEESHOW.", href: "/case-study/artteeshow" },
-    externalLink: { label: "artteeshow.com", href: "https://artteeshow.com" },
-    commercialRelevance:
-      "A cohesive campaign for an apparel collection, rather than a folder of disconnected product images. The same approach works for any brand launching a range.",
-    cta: { label: "Develop your next collection campaign", interest: "collection" },
-    layout: "collection",
-    published: true,
-  },
-  {
-    slug: "osaka-six",
-    number: "03",
-    title: "ŌSAKA SIX",
-    discipline: "Artist Collaboration · Fashion Campaign · Visual Storytelling",
-    categories: ["fashion", "editorial"],
-    context: "ARTTEESHOW. × Kazuhiro Miyagawa",
-    intro:
-      "Six collage artworks by Kazuhiro Miyagawa, translated into six heavyweight garments and one connected campaign. The artwork leads. The campaign exists to give it a world to live in.",
-    objective:
-      "Present an artist's existing visual language as a coherent series, keeping each original collage intact while building continuity across all six designs.",
-    capabilities: [
-      "Artist collaboration",
-      "Collection identity",
-      "Art direction",
-      "Editorial and street photography",
-      "Campaign poster design",
-    ],
-    heroImage: {
-      src: atsRack,
-      alt: "The six Ōsaka Six collage tees hanging on a rail in a street-facing shop window",
-      ratio: "1024/571",
-      caption: "The six designs, one rail",
-      publicPath: "/og/portfolio.jpg",
-    },
-    images: [
-      { src: osakaStreet, alt: "Model in the grey Ōsaka Six collage tee walking through a busy city street", ratio: "1024/571", caption: "Street" },
-      { src: osakaStore, alt: "Model in the grey Ōsaka Six collage tee inside a crowded clothing store", ratio: "928/1152", caption: "Store" },
-      { src: osakaBaroque, alt: "Burgundy Ōsaka Six tee with sepia collage artwork, photographed in an ornate interior", ratio: "1394/1732", caption: "Interior" },
-      { src: osakaFlatlay, alt: "Navy Ōsaka Six tee with red collage artwork laid on a white plinth", ratio: "928/1152", caption: "Still life" },
-    ],
-    credits: [
-      { role: "Original artwork", name: "Kazuhiro Miyagawa" },
-      { role: "Creative direction & campaign", name: "Laurent B., A.HEBRIDES." },
-      { role: "Label", name: "ARTTEESHOW.", url: "https://artteeshow.com" },
-    ],
-    status: "released",
-    commercialRelevance:
-      "Translating an artist's existing work into a commercial campaign without diluting it. Relevant to galleries, artists and brands working with licensed artwork.",
-    cta: { label: "Have a campaign in mind?", interest: "campaign" },
-    layout: "series",
-    published: true,
-  },
-  {
-    slug: "erased",
-    number: "07",
-    title: "ERASED",
-    discipline: "Fashion Film · Artist Collaboration · Product Campaign",
-    categories: ["films", "fashion", "editorial"],
-    context: "ARTTEESHOW. × Kazuhiro Miyagawa",
-    intro:
-      "A limited-edition heavyweight sweatshirt featuring collage artwork by Kazuhiro Miyagawa, presented through cinematic product storytelling.",
-    capabilities: ["Cinematic product storytelling", "Editorial fashion photography", "Art direction"],
-    credits: [{ role: "Original artwork", name: "Kazuhiro Miyagawa" }],
-    status: "released",
-    commercialRelevance: "A distinctive visual world built around a single product.",
-    cta: { label: "Commission a product film", interest: "film" },
-    layout: "film",
-    // Awaiting campaign imagery and released footage. See asset inventory.
-    published: false,
-  },
-  {
-    slug: "de-tha-dol",
-    number: "04",
-    title: "DÈ THA DOL?",
-    discipline: "Community Film · Cultural Storytelling · Campaign",
-    categories: ["films", "fashion"],
-    context: "ARTTEESHOW.",
-    intro:
-      "A Scottish Gaelic greeting turned into a community campaign. Island voices, a remastered heavyweight tee, motion design and a 34-second vertical film, made with the people the phrase belongs to.",
-    objective:
-      "Connect a product to the culture it came from, and invite the community into the campaign rather than talking at it.",
-    capabilities: [
-      "Community filmmaking",
-      "Motion design",
-      "Campaign direction",
-      "Shopify landing experience",
-      "Cultural storytelling",
-    ],
-    featuredFilm: {
-      title: "Dè Tha Dol? Community Short Film",
-      description:
-        "A 34-second vertical community film combining genuine contributor voices, Outer Hebrides landscapes and clearly disclosed AI-created characters.",
-      poster: {
-        src: dtdFilmCover,
-        alt: "Cover frame of the Dè Tha Dol? community short film",
-        ratio: "9/16",
-        publicPath: "/media/de-tha-dol-film-cover.jpg",
-      },
-      watchUrl: "https://www.instagram.com/art_tee_show/reel/DfsUyaBovHb/",
-      platform: "Instagram",
-      duration: "PT34S",
-      durationLabel: "34 seconds · 9:16",
-      orientation: "vertical",
-    },
-    heroImage: {
-      src: dtdHero,
-      alt: "Dè Tha Dol? campaign key visual",
-      ratio: "16/9",
-      publicPath: "/og/case-study-de-tha-dol.jpg",
-    },
-    images: [
-      { src: dtdKitchen, alt: "Film still: woman in a purple Dè Tha Dol? tee at a Hebridean kitchen table", ratio: "571/1024", caption: "Film still" },
-      { src: dtdModelReel, alt: "Young man in a sand Dè Tha Dol? tee on Hebridean moorland", ratio: "648/1152", caption: "Campaign portrait" },
-      { src: dtdFlatlay, alt: "Dè Tha Dol? 260GSM remaster flat lay", ratio: "682/1024", caption: "Product" },
-    ],
-    developmentImages: [
-      { src: dtdRoad, alt: "Film still: man in a brown Dè Tha Dol? tee on a single-track moorland road", ratio: "1024/571", caption: "Film still" },
-      { src: dtdMotion, alt: "Motion design pass refining Gaelic typography", ratio: "1024/603", caption: "Motion pass 3" },
-    ],
-    status: "released",
-    caseStudy: { label: "Case Study 002: Dè Tha Dol?", href: "/case-study/de-tha-dol" },
-    externalLink: { label: "artteeshow.com/pages/de-tha-dol", href: "https://artteeshow.com/pages/de-tha-dol" },
-    commercialRelevance:
-      "Creative production that connects a product or organisation with a specific community and its identity. Relevant to cultural bodies, local businesses and heritage brands.",
-    cta: { label: "Let's discuss your project", interest: "film" },
-    layout: "film",
-    published: true,
-  },
-  {
-    slug: "its-a-steal",
-    number: "08",
-    title: "IT'S A STEAL.",
-    discipline: "Commercial Film · Advertising · Comedy",
-    categories: ["films"],
-    context: "ARTTEESHOW.",
-    intro:
-      "A Black Friday campaign told as a fictional museum heist involving the ERASED sweatshirt.",
-    capabilities: ["Short-form commercial filmmaking", "Narrative advertising", "Editing and pacing"],
-    status: "released",
-    cta: { label: "Commission a film", interest: "film" },
-    layout: "film",
-    // Awaiting the released campaign film URL and selected stills.
-    published: false,
-  },
-  {
     slug: "the-counter",
-    number: "05",
+    number: "02",
     title: "THE COUNTER.",
     subtitle: "An A.HEBRIDES. Original Series",
     classification: "Original series",
@@ -717,12 +534,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     commercialRelevance:
       "Original narrative development: concepts, emotionally complex characters and a serious dramatic world, built by someone who knows the setting from the inside.",
     cta: { label: "Talk about THE COUNTER.", interest: "film" },
+    previewLine: "Original series / In development",
     layout: "feature",
     published: true,
   },
   {
     slug: "npcs",
-    number: "06",
+    number: "03",
     title: "NPCs.",
     subtitle: "An A.HEBRIDES. Original Mini-Series",
     classification: "Original mini-series",
@@ -853,8 +671,318 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     commercialRelevance:
       "Persistent fictional worlds with real visual continuity, and entertainment-led brand integration that gives a product a place in the story.",
     cta: { label: "Explore branded entertainment", interest: "film" },
+    previewLine: "Original mini-series / In production",
     layout: "feature",
     published: true,
+  },
+  {
+    slug: "de-tha-dol",
+    number: "04",
+    title: "DÈ THA DOL?",
+    discipline: "Community Film · Cultural Storytelling · Campaign",
+    categories: ["films", "fashion"],
+    context: "ARTTEESHOW.",
+    intro:
+      "A Scottish Gaelic greeting turned into a community campaign. Island voices, a remastered heavyweight tee, motion design and a 34-second vertical film, made with the people the phrase belongs to.",
+    objective:
+      "Connect a product to the culture it came from, and invite the community into the campaign rather than talking at it.",
+    capabilities: [
+      "Community filmmaking",
+      "Motion design",
+      "Campaign direction",
+      "Shopify landing experience",
+      "Cultural storytelling",
+    ],
+    featuredFilm: getFilm("de-tha-dol-community-film"),
+    heroImage: {
+      src: dtdHero,
+      alt: "Dè Tha Dol? campaign key visual",
+      ratio: "16/9",
+      publicPath: "/og/case-study-de-tha-dol.jpg",
+    },
+    images: [
+      { src: dtdKitchen, alt: "Film still: woman in a purple Dè Tha Dol? tee at a Hebridean kitchen table", ratio: "571/1024", caption: "Film still" },
+      { src: dtdModelReel, alt: "Young man in a sand Dè Tha Dol? tee on Hebridean moorland", ratio: "648/1152", caption: "Campaign portrait" },
+      { src: dtdFlatlay, alt: "Dè Tha Dol? 260GSM remaster flat lay", ratio: "682/1024", caption: "Product" },
+    ],
+    developmentImages: [
+      { src: dtdRoad, alt: "Film still: man in a brown Dè Tha Dol? tee on a single-track moorland road", ratio: "1024/571", caption: "Film still" },
+      { src: dtdMotion, alt: "Motion design pass refining Gaelic typography", ratio: "1024/603", caption: "Motion pass 3" },
+    ],
+    status: "released",
+    caseStudy: { label: "Case Study 002: Dè Tha Dol?", href: "/case-study/de-tha-dol" },
+    externalLink: { label: "artteeshow.com/pages/de-tha-dol", href: "https://artteeshow.com/pages/de-tha-dol" },
+    commercialRelevance:
+      "Creative production that connects a product or organisation with a specific community and its identity. Relevant to cultural bodies, local businesses and heritage brands.",
+    cta: { label: "Let's discuss your project", interest: "film" },
+    layout: "film",
+    published: true,
+  },
+  {
+    slug: "heavy-duty-remaster",
+    number: "05",
+    title: "HEAVY DUTY REMASTER",
+    discipline: "Fashion Campaign · Creative Direction · Editorial",
+    categories: ["fashion", "editorial"],
+    context: "ARTTEESHOW.",
+    intro:
+      "A collection of eight heavyweight graphic tees, remastered under one visual language. The brief was never eight product shots. It was one campaign world that every garment could live inside.",
+    objective:
+      "Give a growing collection a consistent identity across street, studio and packaging, so each new piece reads as part of the same story.",
+    capabilities: [
+      "Collection art direction",
+      "Fashion editorial imagery",
+      "Campaign production",
+      "Garment presentation",
+      "Packaging and unboxing",
+    ],
+    heroImage: {
+      src: atsHero,
+      alt: "Model in a white Heavy Duty tee with a black heart print, leaning on a painted van lettered HEAVY DUTY",
+      ratio: "16/9",
+      publicPath: "/og/case-study-artteeshow.jpg",
+    },
+    images: [
+      { src: atsCastle, alt: "Olive Heavy Duty tee with black heart print under a leather jacket, in front of a Scottish castle", ratio: "571/1024", caption: "Location editorial" },
+      { src: atsWhiteTee, alt: "White heavyweight ARTTEESHOW. logo tee photographed against frosted glass", ratio: "571/1024", caption: "Studio editorial" },
+      { src: atsRain, alt: "Olive heavyweight graphic tee photographed at night in a rain-soaked brick alley", ratio: "682/1024", caption: "Night editorial" },
+    ],
+    developmentImages: [
+      { src: atsHeavyDuty, alt: "Alternate frame of the Heavy Duty van campaign", ratio: "16/9", caption: "Campaign frame" },
+      { src: atsPack1, alt: "Heavy Duty tee in a frosted bag with an ARTTEESHOW. hang tag", ratio: "824/1024", caption: "Packaging" },
+      { src: atsPack2, alt: "ARTTEESHOW. packaging flat lay with custom card", ratio: "824/1024", caption: "Packaging" },
+    ],
+    status: "released",
+    caseStudy: { label: "Case Study 001: ARTTEESHOW.", href: "/case-study/artteeshow" },
+    externalLink: { label: "artteeshow.com", href: "https://artteeshow.com" },
+    commercialRelevance:
+      "A cohesive campaign for an apparel collection, rather than a folder of disconnected product images. The same approach works for any brand launching a range.",
+    cta: { label: "Develop your next collection campaign", interest: "collection" },
+    layout: "collection",
+    published: true,
+  },
+  {
+    slug: "osaka-six",
+    number: "06",
+    title: "ŌSAKA SIX",
+    discipline: "Artist Collaboration · Fashion Campaign · Visual Storytelling",
+    categories: ["fashion", "editorial"],
+    context: "ARTTEESHOW. × Kazuhiro Miyagawa",
+    intro:
+      "Six collage artworks by Kazuhiro Miyagawa, translated into six heavyweight garments and one connected campaign. The artwork leads. The campaign exists to give it a world to live in. One of the six, ERASED, later became a sweatshirt with its own film and campaign (Project 07).",
+    objective:
+      "Present an artist's existing visual language as a coherent series, keeping each original collage intact while building continuity across all six designs.",
+    capabilities: [
+      "Artist collaboration",
+      "Collection identity",
+      "Art direction",
+      "Editorial and street photography",
+      "Campaign poster design",
+    ],
+    heroImage: {
+      src: atsRack,
+      alt: "The six Ōsaka Six collage tees hanging on a rail in a street-facing shop window",
+      ratio: "1024/571",
+      caption: "The six designs, one rail",
+      publicPath: "/og/portfolio.jpg",
+    },
+    images: [
+      { src: osakaStreet, alt: "Model in the grey Ōsaka Six collage tee walking through a busy city street", ratio: "1024/571", caption: "Street" },
+      { src: osakaStore, alt: "Model in the grey Ōsaka Six collage tee inside a crowded clothing store", ratio: "928/1152", caption: "Store" },
+      { src: osakaBaroque, alt: "Burgundy Ōsaka Six tee with sepia collage artwork, photographed in an ornate interior", ratio: "1394/1732", caption: "Interior" },
+      { src: osakaFlatlay, alt: "Navy Ōsaka Six tee with red collage artwork laid on a white plinth", ratio: "928/1152", caption: "Still life" },
+    ],
+    credits: [
+      { role: "Original artwork", name: "Kazuhiro Miyagawa" },
+      { role: "Creative direction & campaign", name: "Laurent B., A.HEBRIDES." },
+      { role: "Label", name: "ARTTEESHOW.", url: "https://artteeshow.com" },
+    ],
+    status: "released",
+    commercialRelevance:
+      "Translating an artist's existing work into a commercial campaign without diluting it. Relevant to galleries, artists and brands working with licensed artwork.",
+    cta: { label: "Have a campaign in mind?", interest: "campaign" },
+    layout: "series",
+    published: true,
+  },
+  {
+    slug: "erased",
+    number: "07",
+    title: "ERASED",
+    classification: "Completed project",
+    discipline: "Fashion Film · Artist Collaboration · Product Campaign · Creative Direction",
+    categories: ["films", "fashion", "editorial"],
+    context: "ARTTEESHOW. × Kazuhiro Miyagawa",
+    tagline: "The world went grey. He didn't.",
+    intro:
+      "ERASED is the first ARTTEESHOW. piece that isn't a tee. A collage by Kazuhiro Miyagawa, one of the six works of ŌSAKA SIX, became a limited heavyweight sweatshirt, and that single garment became the centre of a short film, a motion lookbook, a competition submission and an editorial campaign.",
+    heroImage: {
+      ...img(erasedHero, erasedHeroSm, 2000, 1000, "2000/1096"),
+      alt: "A figure in the Jujube Red ERASED sweatshirt sits on Hebridean rocks at sunset, Kazu's collage portrait printed large on the back",
+      caption: "Campaign still · Outer Hebrides",
+      publicPath: "/media/erased-campaign.jpg",
+      focus: "50% 40%",
+    },
+    chapters: [
+      {
+        id: "artwork",
+        number: "01",
+        title: "Kazu's original artwork.",
+        composition: "split",
+        body: [
+          "Kazuhiro Miyagawa (Kazu, @cor_aze) cuts printed matter apart and rebuilds it into images that refuse to resolve. ERASED takes a 1960s portrait, brushes out the eyes and stamps a serial number on the temple: the subject removed from her own picture.",
+          "Kazu made the artwork. ARTTEESHOW. made it wearable: first on a tee as part of ŌSAKA SIX, then, for this release, on a sweatshirt.",
+        ],
+        media: [
+          {
+            ...img(erasedArtwork, erasedArtworkSm, 1080, 540, "4/5"),
+            alt: "How ERASED was made, card one: Kazu's collage portrait beside the Jujube Red sweatshirt, shown back and front",
+            caption: "The collage by Kazu, and the sweatshirt, back and front",
+          },
+        ],
+      },
+      {
+        id: "garment",
+        number: "02",
+        title: "The garment.",
+        composition: "pair",
+        body: [
+          "A 360GSM snow-washed sweatshirt with an oversized fit and dropped shoulders. The front carries only a small ARTTEESHOW. wordmark on the chest. The back carries Kazu's collage, printed large.",
+          "The campaign leads with Jujube Red, a muted, washed red that holds against grey stone and black and white cities alike. The release was limited to 25 pieces and will not be reprinted.",
+        ],
+        media: [
+          {
+            ...img(erasedFront, erasedFrontSm, 1200, 600, "2496/3312"),
+            alt: "A young man in the Jujube Red ERASED sweatshirt and black beanie sits on a harbour wall, the ARTTEESHOW. wordmark visible on the chest",
+            caption: "Front · ARTTEESHOW. wordmark",
+          },
+          {
+            ...img(erasedBack, erasedBackSm, 1200, 600, "2496/3312"),
+            alt: "The Jujube Red ERASED sweatshirt laid flat on coastal rocks, Kazu's collage printed across the back",
+            caption: "Back · Kazu's collage, printed large",
+          },
+        ],
+      },
+      {
+        id: "film",
+        number: "03",
+        title: "The short film.",
+        composition: "film",
+        film: getFilm("erased-short-film"),
+        body: [
+          "The launch film drains the colour out of everything except the sweatshirt. Four scenes, one location each, built around a single figure on a station platform as the city goes grey around him.",
+          "It was released on 2 October 2026, the evening before the drop, made to be watched with the sound on.",
+        ],
+        media: [
+          {
+            ...img(erasedPlates, erasedPlatesSm, 1080, 540, "4/5"),
+            alt: "How ERASED was made, card four: the platform look reference and three empty location plates for the carriage, the backstreet and the basement",
+            caption: "Process · One look reference, three location plates",
+          },
+        ],
+      },
+      {
+        id: "lookbook",
+        number: "04",
+        title: "The lookbook.",
+        composition: "film",
+        film: getFilm("erased-lookbook"),
+        body: [
+          "A separate piece of work from the film: a motion lookbook with four looks in four places. Ōsaka, the basement, the laundry and Glasgow. The world stays black and white; only the sweatshirts keep their colour.",
+          "It opens on Jujube Red in Ōsaka and closes on Jujube Red in Glasgow: the artist in Japan, the label in Scotland, one garment in between.",
+        ],
+        media: [
+          {
+            ...img(erasedCarriage, erasedCarriageSm, 900, 450, "1536/2752"),
+            alt: "Black and white train carriage; a young man in the Jujube Red ERASED sweatshirt sits alone, headphones round his neck",
+            caption: "Look · Ōsaka, Jujube Red",
+          },
+        ],
+      },
+      {
+        id: "competition",
+        number: "05",
+        title: "A competition submission.",
+        composition: "split-reverse",
+        body: [
+          "ERASED was also developed into a key visual for a Tapstitch design competition connected to ComplexCon: the sweatshirt on a Hebridean headland at sunset, framed as an exhibition of Kazu's work.",
+          "It is shown here as what it is: a competition submission. It does not represent an award, a selection or a partnership.",
+        ],
+        media: [
+          {
+            ...img(erasedTapstitch, erasedTapstitchSm, 1200, 600, "2496/3312"),
+            alt: "A figure in the Jujube Red ERASED sweatshirt sits on a clifftop facing the sunset over the sea, with the ERASED title and partner logos along the bottom",
+            caption: "Competition submission · Tapstitch, ComplexCon",
+          },
+        ],
+        note: "Separately, the sweatshirt was put forward for Hero Product of the Year in the XyberDreams Hero Product Awards, decided by public vote. That entry is unrelated to Tapstitch, and no result is claimed here.",
+      },
+      {
+        id: "editorial",
+        number: "06",
+        title: "The editorial campaign.",
+        composition: "pair",
+        body: [
+          "Around the film and the lookbook, the editorial imagery holds the same rules: real places, available light, and Kazu's artwork reproduced exactly, never redrawn or simplified.",
+        ],
+        media: [
+          {
+            ...img(erasedBackDetail, erasedBackDetailSm, 1200, 600, "1448/1810"),
+            alt: "Close view of the back of the Jujube Red ERASED sweatshirt at dusk, the collage portrait and its barcode sharp against the snow-washed fleece",
+            caption: "Garment detail · The back print",
+          },
+          {
+            ...img(erasedStudio, erasedStudioSm, 900, 450, "1536/2752"),
+            alt: "Black and white rehearsal room: a drummer seen from behind in the ERASED sweatshirt, the collage visible on his back",
+            caption: "Rehearsal room · Snow-Washed Black",
+          },
+        ],
+      },
+    ],
+    facts: [
+      { label: "Garment", value: "360GSM snow-washed sweatshirt, oversized fit" },
+      { label: "Colourways", value: "Jujube Red, Blackish Green, Snow-Washed Black" },
+      { label: "Edition", value: "25 pieces, never reprinted" },
+      { label: "Released", value: "3 October 2026" },
+    ],
+    capabilities: [
+      "Artist collaboration",
+      "Product interpretation",
+      "Fashion filmmaking",
+      "Editorial photography",
+      "Motion lookbook production",
+      "Garment fidelity",
+      "Multi-format campaign development",
+      "Creative competition production",
+    ],
+    credits: [
+      { role: "Original artwork", name: "Kazuhiro Miyagawa (@cor_aze)", url: "https://www.instagram.com/cor_aze/" },
+      { role: "Direction, film & campaign", name: "Laurent B., A.HEBRIDES." },
+      { role: "Music", name: "Urban Dreams by Lucid Call" },
+      { role: "Label", name: "ARTTEESHOW.", url: "https://artteeshow.com" },
+    ],
+    status: "released",
+    relevanceHeading: "For artists and brands",
+    commercialRelevance:
+      "One product, carried across every format a launch needs: film, lookbook, editorial, product imagery and a competition entry, all holding the same artwork and the same visual rules.",
+    cta: { label: "Plan a product launch campaign", interest: "campaign" },
+    layout: "feature",
+    published: true,
+  },
+  {
+    slug: "its-a-steal",
+    number: "08",
+    title: "IT'S A STEAL.",
+    discipline: "Commercial Film · Advertising · Comedy",
+    categories: ["films"],
+    context: "ARTTEESHOW.",
+    intro:
+      "A Black Friday campaign told as a fictional museum heist involving the ERASED sweatshirt.",
+    capabilities: ["Short-form commercial filmmaking", "Narrative advertising", "Editing and pacing"],
+    status: "released",
+    cta: { label: "Commission a film", interest: "film" },
+    layout: "film",
+    // Awaiting the released campaign film URL and selected stills.
+    published: false,
   },
 ];
 

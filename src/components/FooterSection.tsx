@@ -1,14 +1,8 @@
 import { Link } from "react-router-dom";
 import ahebridesLogo from "@/assets/ahebrides-logo.png";
+import { FOOTER_EXTRA_ITEMS, NAV_ITEMS } from "@/data/navigation";
 
-const EXPLORE_LINKS = [
-  { label: "About", to: "/about" },
-  { label: "Portfolio", to: "/portfolio" },
-  { label: "Case Study 001: ARTTEESHOW.", to: "/case-study/artteeshow" },
-  { label: "Case Study 002: Dè Tha Dol?", to: "/case-study/de-tha-dol" },
-  { label: "Services", to: "/#services" },
-  { label: "Start a project", to: "/#contact" },
-];
+const EXPLORE_LINKS = [...NAV_ITEMS, ...FOOTER_EXTRA_ITEMS];
 
 const FooterSection = () => {
   return (

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { ROUTE_SEO_LIST, getRouteSeoMeta } from "../lib/seo";
+import { ROUTE_SEO_LIST, getRouteSeoMeta, isIndexable } from "../lib/seo";
 import { PORTFOLIO_PROJECTS, PUBLISHED_PROJECTS } from "../data/portfolio";
 
 const distDir = path.resolve(__dirname, "../../dist");
@@ -144,9 +144,11 @@ describe("SEO, Prerendering & Crawlability", () => {
 
   it("generates sitemap.xml containing all canonical indexable routes", () => {
     const sitemap = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf-8");
-    for (const route of ROUTE_SEO_LIST) {
+    for (const route of ROUTE_SEO_LIST.filter(isIndexable)) {
       expect(sitemap).toContain(`<loc>${route.canonical}</loc>`);
     }
+    // Every public page except the in-construction Motion archive stays indexable.
+    expect(ROUTE_SEO_LIST.filter((r) => !isIndexable(r)).map((r) => r.path)).toEqual(["/motion"]);
   });
 
   it("lists the new public pages in llms.txt", () => {

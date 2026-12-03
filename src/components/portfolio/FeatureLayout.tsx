@@ -161,23 +161,30 @@ const Chapter = ({ project, chapter }: { project: PortfolioProject; chapter: Por
         </section>
       );
 
-    case "film":
+    case "film": {
+      const film = chapter.film ?? project.featuredFilm;
       return (
         <section aria-labelledby={labelId} className="px-6 md:px-16 py-16 md:py-24">
           <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-16 items-center">
-            {project.featuredFilm && (
+            {film && (
               <div className="md:col-span-5 flex justify-center md:justify-start">
-                <FilmPoster film={project.featuredFilm} />
+                <FilmPoster film={film} />
               </div>
             )}
-            <div className={project.featuredFilm ? "md:col-span-7" : "md:col-span-12"}>
+            <div className={film ? "md:col-span-7" : "md:col-span-12"}>
               <ChapterHeading project={project} chapter={chapter} />
               <Body chapter={chapter} large />
               <Note chapter={chapter} />
+              {media.length > 0 && (
+                <div className="mt-10 max-w-[16rem]">
+                  <JustifiedRow media={media} stackOnMobile={false} />
+                </div>
+              )}
             </div>
           </div>
         </section>
       );
+    }
 
     case "lists":
       return (

@@ -11,6 +11,7 @@ export interface RouteSeoMeta {
 }
 
 import { PUBLISHED_PROJECTS, STATUS_LABEL } from "@/data/portfolio";
+import { MOTION_FILMS } from "@/data/motion";
 
 export const SITE_URL = "https://ahebrides.co.uk";
 
@@ -146,20 +147,19 @@ function projectCreativeWork(project: (typeof PUBLISHED_PROJECTS)[number]) {
   if (project.caseStudy) {
     work.subjectOf = { "@type": "Article", url: `${SITE_URL}${project.caseStudy.href}` };
   }
-  const film = project.featuredFilm;
-  if (film && film.poster.publicPath) {
-    // Only verified metadata. uploadDate is omitted until the publication date is confirmed.
-    work.video = {
-      "@type": "VideoObject",
-      name: film.title,
-      description: film.description,
-      thumbnailUrl: `${SITE_URL}${film.poster.publicPath}`,
-      url: film.watchUrl,
-      ...(film.duration ? { duration: film.duration } : {}),
-      ...(film.uploadDate ? { uploadDate: film.uploadDate } : {}),
-      creator: { "@id": `${SITE_URL}/#organization` },
-    };
-  }
+  // Every verified film belonging to the project, from the motion catalogue.
+  const films = MOTION_FILMS.filter((f) => f.project === project.slug && f.poster.publicPath);
+  const videos = films.map((film) => ({
+    "@type": "VideoObject",
+    name: film.title,
+    description: film.description,
+    thumbnailUrl: `${SITE_URL}${film.poster.publicPath}`,
+    url: film.watchUrl,
+    ...(film.duration ? { duration: film.duration } : {}),
+    ...(film.uploadDate ? { uploadDate: film.uploadDate } : {}),
+    creator: { "@id": `${SITE_URL}/#organization` },
+  }));
+  if (videos.length) work.video = videos.length === 1 ? videos[0] : videos;
   return work;
 }
 
@@ -244,6 +244,27 @@ const PORTFOLIO_ROUTE: RouteSeoMeta = {
   },
 };
 
+/**
+ * MOTION. is published "in construction": reachable through the site
+ * navigation and prerendered, but noindex and kept out of the sitemap until
+ * the archive is ready (see isIndexable and scripts/prerender.mjs).
+ */
+const MOTION_ROUTE: RouteSeoMeta = {
+  path: "/motion",
+  title: "Motion | Films, Campaigns & Lookbooks | A.HEBRIDES.",
+  description:
+    "The A.HEBRIDES. screening archive: fashion films, short films, commercial campaigns and lookbooks directed by Laurent B. Currently in construction.",
+  canonical: `${SITE_URL}/motion`,
+  robots: "noindex, follow",
+  ogType: "website",
+  ogImage: `${SITE_URL}/og/portfolio.jpg`,
+  ogImageAlt: "A.HEBRIDES. Motion archive",
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@graph": [ORGANIZATION_SCHEMA],
+  },
+};
+
 export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
   {
     path: "/",
@@ -281,6 +302,7 @@ export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
   },
   ABOUT_ROUTE,
   PORTFOLIO_ROUTE,
+  MOTION_ROUTE,
   {
     path: "/case-study/artteeshow",
     title: "ARTTEESHOW. Case Study 001 | Fashion Brand & Shopify Creative Direction | A.HEBRIDES.",
@@ -398,6 +420,9 @@ export const NOT_FOUND_SEO: RouteSeoMeta = {
     "@graph": [ORGANIZATION_SCHEMA],
   },
 };
+
+/** Routes listed in the sitemap: everything prerendered except noindex pages. */
+export const isIndexable = (route: RouteSeoMeta) => !/noindex/i.test(route.robots);
 
 export function getRouteSeoMeta(pathname: string): RouteSeoMeta {
   const normalized = pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;

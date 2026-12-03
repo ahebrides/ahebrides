@@ -9,6 +9,7 @@ import CaseStudyArtteeshow from "./pages/CaseStudyArtteeshow";
 import CaseStudyDeThaDol from "./pages/CaseStudyDeThaDol";
 import About from "./pages/About";
 import Portfolio from "./pages/Portfolio";
+import Motion from "./pages/Motion";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ export const AppRoutes = () => (
       <Route path="/" element={<Index />} />
       <Route path="/about" element={<About />} />
       <Route path="/portfolio" element={<Portfolio />} />
+      <Route path="/motion" element={<Motion />} />
       <Route path="/case-study/artteeshow" element={<CaseStudyArtteeshow />} />
       <Route path="/case-study/de-tha-dol" element={<CaseStudyDeThaDol />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

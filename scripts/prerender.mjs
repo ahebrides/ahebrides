@@ -8,7 +8,7 @@ const distDir = path.join(rootDir, "dist");
 const ssrEntryPath = path.join(rootDir, "dist-ssr", "entry-server.js");
 
 const template = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
-const { render, ROUTE_SEO_LIST, getRouteSeoMeta, SITE_URL } = await import(
+const { render, ROUTE_SEO_LIST, getRouteSeoMeta, isIndexable, SITE_URL } = await import(
   pathToFileURL(ssrEntryPath).href
 );
 
@@ -103,9 +103,11 @@ for (const route of ROUTE_SEO_LIST) {
 // Prerender dedicated 404.html for real HTTP 404 responses on Netlify
 writeRouteHtml("/404", path.join(distDir, "404.html"));
 
-// Generate sitemap.xml from canonical indexable routes
+// Generate sitemap.xml from canonical indexable routes only. Prerendered pages
+// marked noindex (e.g. /motion while in construction) are left out.
 const today = new Date().toISOString().split("T")[0];
-const sitemapEntries = ROUTE_SEO_LIST.map((route) => {
+const indexableRoutes = ROUTE_SEO_LIST.filter(isIndexable);
+const sitemapEntries = indexableRoutes.map((route) => {
   const priority = route.path === "/" ? "1.0" : "0.8";
   const changefreq = route.path === "/" ? "weekly" : "monthly";
   return [
@@ -127,4 +129,4 @@ const sitemapXml = [
 ].join("\n");
 
 fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf-8");
-console.log(`[prerender] Wrote dist/sitemap.xml (${ROUTE_SEO_LIST.length} URLs, base: ${SITE_URL})`);
+console.log(`[prerender] Wrote dist/sitemap.xml (${indexableRoutes.length} URLs, base: ${SITE_URL})`);
