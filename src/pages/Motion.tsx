@@ -6,7 +6,8 @@ import SiteNav from "@/components/SiteNav";
 import FooterSection from "@/components/FooterSection";
 import { PrimaryCta, SecondaryCta } from "@/components/EnquiryCta";
 import { FilmPoster } from "@/components/portfolio/ProjectParts";
-import { MOTION_CATEGORY_LABEL, MOTION_FILMS, formatFilmDate, type MotionCategory, type PortfolioFilm } from "@/data/motion";
+import { MOTION_CATEGORY_LABEL, MOTION_FILMS, MOTION_SERIES, formatFilmDate, type MotionCategory, type PortfolioFilm } from "@/data/motion";
+import { MediaFrame } from "@/components/portfolio/ProjectParts";
 import { PUBLISHED_PROJECTS, enquiryHref } from "@/data/portfolio";
 
 /**
@@ -32,7 +33,7 @@ const Motion = () => {
   const [filter, setFilter] = useState<Filter>("all");
 
   const featured = MOTION_FILMS.find((f) => f.id === FEATURED_ID);
-  const rest = MOTION_FILMS.filter((f) => f.id !== FEATURED_ID).sort((a, b) =>
+  const rest = MOTION_FILMS.filter((f) => f.id !== FEATURED_ID && !f.series && f.poster).sort((a, b) =>
     (b.uploadDate ?? "").localeCompare(a.uploadDate ?? "")
   );
   const categories = useMemo(
@@ -140,6 +141,67 @@ const Motion = () => {
                     </li>
                   ))}
                 </ul>
+              </div>
+            </section>
+          );
+        })}
+
+        {/* Campaign series: grouped releases, each reel a verified link. */}
+        {MOTION_SERIES.map((series) => {
+          const films = MOTION_FILMS.filter((f) => f.series === series.id).sort((a, b) =>
+            (a.uploadDate ?? "").localeCompare(b.uploadDate ?? "")
+          );
+          const project = PUBLISHED_PROJECTS.find((p) => p.slug === series.project);
+          return (
+            <section
+              key={series.id}
+              id={series.id}
+              aria-labelledby={`${series.id}-title`}
+              hidden={!films.some(shows)}
+              className="scroll-mt-14 px-6 md:px-16 py-16 md:py-24 border-b border-border/60 bg-secondary"
+            >
+              <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-16">
+                <div className="md:col-span-5">
+                  <p className="text-muted-foreground text-xs tracking-[0.3em] uppercase mb-4">Campaign series · {films.length} reels</p>
+                  <h2 id={`${series.id}-title`} className="heading-display text-foreground text-3xl md:text-5xl leading-[0.95] mb-6">
+                    {series.title}
+                  </h2>
+                  <p className="text-foreground/75 font-light leading-relaxed mb-8">{series.description}</p>
+                  <MediaFrame image={series.keyVisual} sizes="(min-width: 768px) 40vw, 100vw" />
+                  {project && (
+                    <Link to={`/portfolio#${project.slug}`} className="inline-block mt-6 text-accent text-xs tracking-widest uppercase hover:text-accent/80 transition-colors">
+                      Project: {project.title} →
+                    </Link>
+                  )}
+                </div>
+                <ol className="md:col-span-7 border-t border-border self-start">
+                  {films.map((film, i) => (
+                    <li key={film.id} id={film.id} hidden={!shows(film)} className="scroll-mt-14 border-b border-border">
+                      <a
+                        href={film.watchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-4 min-h-[56px] focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+                      >
+                        <span className="text-xs font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="text-foreground font-medium tracking-tight group-hover:text-accent transition-colors">
+                          {film.title}
+                          <span className="sr-only"> (watch on {film.platform}, opens in a new tab)</span>
+                        </span>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground whitespace-nowrap">
+                          Watch <span aria-hidden="true">↗</span>
+                        </span>
+                        <span />
+                        <span className="col-span-2 text-sm font-light text-foreground/60 leading-relaxed">
+                          {film.description}
+                          <span className="block text-[10px] font-mono uppercase tracking-wider text-muted-foreground mt-1">
+                            {[formatFilmDate(film.uploadDate), MOTION_CATEGORY_LABEL[film.category], film.platform].filter(Boolean).join(" · ")}
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </section>
           );

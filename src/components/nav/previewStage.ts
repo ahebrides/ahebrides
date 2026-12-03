@@ -1,11 +1,17 @@
 /**
  * EXPLORE THE STUDIO. cinematic preview stage (Three.js).
  *
- * One photographic plane, drawn with a small shader that blends two images:
- * the outgoing frame pushes in and darkens while the incoming frame settles
- * from a slight zoom behind a soft diagonal mask, like a cut being dissolved
- * on an editing timeline. On fine pointers the plane tilts gently towards the
- * cursor (a controlled perspective shift).
+ * One photographic plane, drawn with a small shader that blends two images
+ * behind a soft diagonal mask: the incoming frame settles from a slight zoom
+ * while the outgoing frame eases forward, like a cut dissolved on an editing
+ * timeline. Only the transition is animated, never the grade.
+ *
+ * Fidelity: textures are uploaded without colour-space conversion and the
+ * shader writes them out unchanged, so at rest every pixel matches the
+ * original sRGB file exactly as the browser shows it in an <img>. The crop
+ * reproduces CSS object-fit: cover with the image's own object-position, and
+ * the stage picks the smallest rendition that covers the displayed size at
+ * the device pixel ratio.
  *
  * - One renderer for the whole site, reused every time the menu opens.
  * - Renders on demand: only during a transition or while the tilt eases.
@@ -23,7 +29,7 @@ import {
   PerspectiveCamera,
   PlaneGeometry,
   RGBAFormat,
-  SRGBColorSpace,
+  NoColorSpace,
   Scene,
   ShaderMaterial,
   Texture,
@@ -38,7 +44,7 @@ export interface StageCallbacks {
 }
 
 export interface PreviewStage {
-  show(url: string): void;
+  show(url: string, focus?: [number, number]): void;
   pointer(x: number, y: number): void;
   release(): void;
 }
@@ -56,37 +62,42 @@ uniform sampler2D uFrom;
 uniform sampler2D uTo;
 uniform vec2 uFromSize;
 uniform vec2 uToSize;
+uniform vec2 uFromFocus;
+uniform vec2 uToFocus;
 uniform vec2 uPlane;
 uniform vec2 uPointer;
 uniform float uProgress;
 varying vec2 vUv;
 
-vec2 cover(vec2 uv, vec2 img, float zoom) {
+// CSS object-fit: cover with object-position (focus, 0..1, y from the top).
+vec2 cover(vec2 uv, vec2 img, vec2 focus, float zoom) {
   float rp = uPlane.x / uPlane.y;
   float ri = img.x / img.y;
   vec2 s = rp > ri ? vec2(1.0, ri / rp) : vec2(rp / ri, 1.0);
-  return (uv - 0.5) * s / zoom + 0.5;
+  s /= zoom;
+  vec2 f = vec2(focus.x, 1.0 - focus.y);
+  return (uv - 0.5) * s + 0.5 + (f - 0.5) * (1.0 - s);
 }
 
 void main() {
   float p = uProgress;
-  vec2 drift = uPointer * 0.012;
-  vec4 a = texture2D(uFrom, cover(vUv + drift * 0.5, uFromSize, 1.0 + p * 0.07));
-  vec4 b = texture2D(uTo, cover(vUv + drift, uToSize, 1.07 - p * 0.07));
-  a.rgb *= 1.0 - 0.45 * p;
+  // Pointer drift is tiny and always kept inside the image (no edge, no warp).
+  // At rest (pointer centred or away) zoom is exactly 1.0: the HTML crop.
+  vec2 d = uPointer * 0.006;
+  float z = 1.0 + length(uPointer) * 0.018;
+  float zIn = z + 0.05 * (1.0 - p);
+  float zOut = z + 0.04 * p;
+  vec4 a = texture2D(uFrom, cover(vUv + d, uFromSize, uFromFocus, zOut));
+  vec4 b = texture2D(uTo, cover(vUv + d, uToSize, uToFocus, zIn));
   // Diagonal edit: the new frame is revealed from the lower left.
   float edge = vUv.x * 0.62 + (1.0 - vUv.y) * 0.38;
-  float t = p * 1.35 - 0.2;
+  float t = p * 1.3 - 0.15;
   float mask = 1.0 - smoothstep(t - 0.15, t, edge);
-  vec4 col = mix(a, b, mask);
-  // A faint cyan seam along the cut while it travels.
-  float seam = (smoothstep(t - 0.16, t - 0.15, edge) - smoothstep(t - 0.15, t - 0.13, edge)) * step(0.001, p) * step(p, 0.999);
-  col.rgb += vec3(0.35, 0.72, 0.75) * seam * 0.35;
-  gl_FragColor = col;
+  gl_FragColor = mix(a, b, p >= 1.0 ? 1.0 : mask);
 }
 `;
 
-const DURATION = 720;
+const DURATION = 480;
 const MAX_TEXTURES = 6;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -105,7 +116,7 @@ const cache = new Map<string, Texture>();
 function setupShared() {
   if (shared) return shared;
   const renderer = new WebGLRenderer({ antialias: false, alpha: false, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x0a0a0a, 1);
 
   const scene = new Scene();
@@ -123,6 +134,8 @@ function setupShared() {
       uTo: { value: black },
       uFromSize: { value: new Vector2(1, 1) },
       uToSize: { value: new Vector2(1, 1) },
+      uFromFocus: { value: new Vector2(0.5, 0.5) },
+      uToFocus: { value: new Vector2(0.5, 0.5) },
       uPlane: { value: new Vector2(1, 1) },
       uPointer: { value: new Vector2(0, 0) },
       uProgress: { value: 1 },
@@ -170,6 +183,7 @@ export function acquireStage(container: HTMLElement, callbacks: StageCallbacks):
   let target = new Vector2(0, 0);
   const tilt = new Vector2(0, 0);
   const loader = new TextureLoader();
+  const focusFor = new Map<string, [number, number]>();
 
   // Start from black so the first image enters with the reveal.
   u.uFrom.value = black;
@@ -182,9 +196,9 @@ export function acquireStage(container: HTMLElement, callbacks: StageCallbacks):
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    // Fill the view at z = 0, with a little overscan for the tilt.
+    // Fill the view exactly at z = 0: the crop then matches the HTML image.
     const viewH = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
-    mesh.scale.set(viewH * camera.aspect * 1.08, viewH * 1.08, 1);
+    mesh.scale.set(viewH * camera.aspect, viewH, 1);
     u.uPlane.value.set(w, h);
     schedule();
   };
@@ -202,8 +216,6 @@ export function acquireStage(container: HTMLElement, callbacks: StageCallbacks):
     }
     tilt.lerp(target, 0.12);
     if (tilt.distanceTo(target) > 0.001) active = true;
-    mesh.rotation.y = tilt.x * 0.07;
-    mesh.rotation.x = -tilt.y * 0.05;
     u.uPointer.value.copy(tilt);
     renderer.render(scene, camera);
     if (active) frame = requestAnimationFrame(tick);
@@ -216,11 +228,14 @@ export function acquireStage(container: HTMLElement, callbacks: StageCallbacks):
   const transitionTo = (url: string, tex: Texture) => {
     if (released || url !== current) return;
     // An interrupted transition completes instantly rather than queueing.
-    const outgoing = u.uProgress.value >= 0.5 ? u.uTo.value : u.uFrom.value;
+    const keepTo = u.uProgress.value >= 0.5;
+    const outgoing = keepTo ? u.uTo.value : u.uFrom.value;
+    u.uFromFocus.value.copy(keepTo ? u.uToFocus.value : u.uFromFocus.value);
     u.uFrom.value = outgoing;
     u.uFromSize.value.copy(sizeOf(outgoing));
     u.uTo.value = tex;
     u.uToSize.value.copy(sizeOf(tex));
+    u.uToFocus.value.set(focusFor.get(url)?.[0] ?? 0.5, focusFor.get(url)?.[1] ?? 0.5);
     u.uProgress.value = 0;
     fromUrl = url;
     start = performance.now();
@@ -253,9 +268,10 @@ export function acquireStage(container: HTMLElement, callbacks: StageCallbacks):
   resize();
 
   const api: PreviewStage = {
-    show(url) {
+    show(url, focus) {
       if (released || url === current) return;
       current = url;
+      if (focus) focusFor.set(url, focus);
       const cached = cache.get(url);
       if (cached) {
         remember(url, cached, new Set([url, fromUrl]));
@@ -265,8 +281,10 @@ export function acquireStage(container: HTMLElement, callbacks: StageCallbacks):
       loader.load(
         url,
         (tex) => {
-          tex.colorSpace = SRGBColorSpace;
+          // No colour-space conversion in or out: pixels pass through exactly.
+          tex.colorSpace = NoColorSpace;
           tex.minFilter = LinearFilter;
+          tex.magFilter = LinearFilter;
           tex.generateMipmaps = false;
           remember(url, tex, new Set([url, fromUrl]));
           transitionTo(url, tex);

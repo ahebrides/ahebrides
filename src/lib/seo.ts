@@ -12,6 +12,7 @@ export interface RouteSeoMeta {
 
 import { PUBLISHED_PROJECTS, STATUS_LABEL } from "@/data/portfolio";
 import { MOTION_FILMS } from "@/data/motion";
+import { SERVICES } from "@/data/services";
 
 export const SITE_URL = "https://ahebrides.co.uk";
 
@@ -148,12 +149,12 @@ function projectCreativeWork(project: (typeof PUBLISHED_PROJECTS)[number]) {
     work.subjectOf = { "@type": "Article", url: `${SITE_URL}${project.caseStudy.href}` };
   }
   // Every verified film belonging to the project, from the motion catalogue.
-  const films = MOTION_FILMS.filter((f) => f.project === project.slug && f.poster.publicPath);
+  const films = MOTION_FILMS.filter((f) => f.project === project.slug && f.poster?.publicPath);
   const videos = films.map((film) => ({
     "@type": "VideoObject",
     name: film.title,
     description: film.description,
-    thumbnailUrl: `${SITE_URL}${film.poster.publicPath}`,
+    thumbnailUrl: `${SITE_URL}${film.poster?.publicPath}`,
     url: film.watchUrl,
     ...(film.duration ? { duration: film.duration } : {}),
     ...(film.uploadDate ? { uploadDate: film.uploadDate } : {}),
@@ -244,6 +245,58 @@ const PORTFOLIO_ROUTE: RouteSeoMeta = {
   },
 };
 
+const SERVICES_ROUTE: RouteSeoMeta = {
+  path: "/services",
+  title: "Services | Film, Brand, Digital & AI | A.HEBRIDES.",
+  description:
+    "Film and creative production, brand and art direction, digital experiences and practical AI solutions from A.HEBRIDES., shown through real released work and live websites.",
+  canonical: `${SITE_URL}/services`,
+  robots: "index, follow",
+  ogType: "website",
+  ogImage: `${SITE_URL}/og/services.jpg`,
+  ogImageAlt: "ARTTEESHOW. Heavy Duty campaign by A.HEBRIDES.",
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...ORGANIZATION_SCHEMA,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "A.HEBRIDES. services",
+          itemListElement: SERVICES.map((service) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              "@id": `${SITE_URL}/services#${service.id}`,
+              name: service.title,
+              description: service.proposition,
+              serviceType: service.deliverables,
+              url: `${SITE_URL}/services#${service.id}`,
+              provider: { "@id": `${SITE_URL}/#organization` },
+            },
+          })),
+        },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/services#webpage`,
+        url: `${SITE_URL}/services`,
+        name: "Services | A.HEBRIDES.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-GB",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+        ],
+      },
+    ],
+  },
+};
+
 /**
  * MOTION. is published "in construction": reachable through the site
  * navigation and prerendered, but noindex and kept out of the sitemap until
@@ -319,6 +372,7 @@ export const ROUTE_SEO_LIST: RouteSeoMeta[] = [
   },
   ABOUT_ROUTE,
   PORTFOLIO_ROUTE,
+  SERVICES_ROUTE,
   MOTION_ROUTE,
   THE_INDEX_ROUTE,
   {

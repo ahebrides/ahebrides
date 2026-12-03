@@ -10,7 +10,10 @@
  */
 
 import { PUBLISHED_PROJECTS, STATUS_LABEL, enquiryHref, type EnquiryInterest, type PortfolioImage, type PortfolioProject } from "./portfolio";
-import { MOTION_CATEGORY_LABEL, MOTION_FILMS } from "./motion";
+import { MOTION_CATEGORY_LABEL, MOTION_FILMS, MOTION_SERIES, formatFilmDate } from "./motion";
+import { SERVICES } from "./services";
+import storefrontDesktop from "@/assets/services/storefront-product-desktop.jpg";
+import storefrontDesktopSm from "@/assets/services/storefront-product-desktop-sm.jpg";
 import founderImg from "@/assets/founder.jpg";
 import luskentyreImg from "@/assets/luskentyre.jpeg";
 import atsCastle from "@/assets/ats-castle.jpg";
@@ -21,8 +24,11 @@ import dtdHero from "@/assets/dtd/hero-poster.jpg";
 
 export interface NavImage {
   src: string;
-  /** Smaller rendition, preferred for previews and WebGL textures. */
+  /** Smaller rendition, used only when it still covers the displayed size. */
   srcSmall?: string;
+  /** Pixel widths of `src` and `srcSmall`, when known. */
+  width?: number;
+  smallWidth?: number;
   alt: string;
   /** CSS object-position for cropped previews. */
   focus?: string;
@@ -54,7 +60,7 @@ export interface NavDestination extends NavNode {
 }
 
 const fromPortfolio = (img?: PortfolioImage): NavImage | undefined =>
-  img ? { src: img.src, srcSmall: img.srcSmall, alt: img.alt, focus: img.focus } : undefined;
+  img ? { src: img.src, srcSmall: img.srcSmall, width: img.width, smallWidth: img.smallWidth, alt: img.alt, focus: img.focus } : undefined;
 
 /** First sentence, ignoring full stops that belong to names such as ARTTEESHOW. or A.HEBRIDES. */
 const firstSentence = (text: string) => {
@@ -176,8 +182,15 @@ const CASE_STUDIES_NAV: NavNode[] = [
     "artteeshow",
     "ARTTEESHOW.",
     "001",
-    "Building original worlds through fashion, film and AI, from a remote Scottish island.",
-    { src: atsHero, alt: "ARTTEESHOW. Heavy Duty campaign: model leaning on a painted van" },
+    "An independent artist-led streetwear brand: identity, cinematic campaigns and a complete Shopify store.",
+    {
+      src: storefrontDesktop,
+      srcSmall: storefrontDesktopSm,
+      width: 1440,
+      smallWidth: 800,
+      alt: "The live ARTTEESHOW. Shopify store: AILLEURS. product page",
+      focus: "0% 0%",
+    },
     CASE_STUDY_001_CHAPTERS
   ),
   caseStudy(
@@ -190,44 +203,44 @@ const CASE_STUDIES_NAV: NavNode[] = [
   ),
 ];
 
-/** Homepage services, with stable anchors on the homepage. */
-export const SERVICES: { id: string; title: string; description: string; interest: EnquiryInterest }[] = [
-  {
-    id: "service-campaign-production",
-    title: "Campaign Production",
-    description: "Full AI-generated campaign visuals. Editorial quality, delivered in days, not months.",
-    interest: "campaign",
-  },
-  {
-    id: "service-brand-identity",
-    title: "Brand Identity",
-    description: "Visual identity systems built with AI precision. From logo to full brand world.",
-    interest: "brand",
-  },
-  {
-    id: "service-content-creation",
-    title: "Content Creation",
-    description: "Ongoing content pipelines for social, web, and print. Consistent, scalable, beautiful.",
-    interest: "content",
-  },
-  {
-    id: "service-ai-influencer",
-    title: "AI Influencer Deployment",
-    description: "Custom AI-generated brand ambassadors. Full creative control, zero logistics.",
-    interest: "general",
-  },
-];
 
-const MOTION_NAV: NavNode[] = [...MOTION_FILMS]
-  .sort((a, b) => (b.uploadDate ?? "").localeCompare(a.uploadDate ?? ""))
-  .map((film) => ({
-    id: `motion-${film.id}`,
-    label: film.title,
-    href: `/motion#${film.id}`,
-    note: MOTION_CATEGORY_LABEL[film.category],
-    description: film.description,
-    image: { src: film.poster.src, srcSmall: film.poster.srcSmall, alt: film.poster.alt },
-  }));
+const MOTION_NAV: NavNode[] = [
+  ...MOTION_FILMS.filter((f) => !f.series && f.poster)
+    .sort((a, b) => (b.uploadDate ?? "").localeCompare(a.uploadDate ?? ""))
+    .map((film) => ({
+      id: `motion-${film.id}`,
+      label: film.title,
+      href: `/motion#${film.id}`,
+      note: MOTION_CATEGORY_LABEL[film.category],
+      description: film.description,
+      image: film.poster
+        ? { src: film.poster.src, srcSmall: film.poster.srcSmall, width: film.poster.width, smallWidth: film.poster.smallWidth, alt: film.poster.alt }
+        : undefined,
+    })),
+  ...MOTION_SERIES.map((series) => {
+    const films = MOTION_FILMS.filter((f) => f.series === series.id).sort((a, b) =>
+      (a.uploadDate ?? "").localeCompare(b.uploadDate ?? "")
+    );
+    const keyVisual = { src: series.keyVisual.src, alt: series.keyVisual.alt };
+    return {
+      id: `motion-${series.id}`,
+      label: series.title.replace(/\.$/, ""),
+      href: `/motion#${series.id}`,
+      note: `Campaign series · ${films.length} reels`,
+      description: series.description,
+      image: keyVisual,
+      asWritten: true,
+      children: films.map((film, i) => ({
+        id: `motion-${film.id}`,
+        number: String(i + 1).padStart(2, "0"),
+        label: film.title,
+        href: `/motion#${film.id}`,
+        description: [film.description, formatFilmDate(film.uploadDate)].filter(Boolean).join(" "),
+        image: keyVisual,
+      })),
+    };
+  }),
+];
 
 const ailleursFilm = MOTION_FILMS[0];
 
@@ -246,8 +259,8 @@ export const SITE_NAVIGATION: NavDestination[] = [
     image: { src: luskentyreImg, alt: "Luskentyre Beach, Outer Hebrides" },
     children: [
       { id: "home-contradiction", label: "The Contradiction", href: "/#contradiction", description: "The old way, and the A.HEBRIDES. way." },
+      { id: "home-services", label: "Services", href: "/#services", description: "Film, brand, digital and AI, shown through real work." },
       { id: "home-selected-work", label: "Selected Work", href: "/#selected-work", description: "AILLEURS., THE COUNTER. and NPCs.", image: fromPortfolio(PUBLISHED_PROJECTS[0]?.heroImage) },
-      { id: "home-services", label: "Services", href: "/#services", description: "Campaigns, identity, content and AI." },
       { id: "home-work", label: "The Work", href: "/#work", description: "Two published case studies.", image: { src: atsHero, alt: "ARTTEESHOW. Heavy Duty campaign" } },
       { id: "home-studio", label: "The Studio", href: "/#studio", description: "Laurent B., founder and creative director.", image: { src: founderImg, alt: "Laurent B., founder of A.HEBRIDES." } },
       { id: "home-contact", label: "Contact", href: "/#contact", description: "Start a project." },
@@ -297,21 +310,23 @@ export const SITE_NAVIGATION: NavDestination[] = [
   {
     id: "services",
     label: "Services",
-    href: "/#services",
-    match: () => false,
-    discoverTitle: "Services",
-    description: "Creative direction and AI-assisted production for brands, artists and businesses.",
-    image: { src: atsRack, alt: "The six Ōsaka Six tees on a rail in a shop window" },
-    children: [
-      ...SERVICES.map((s) => ({
-        id: s.id,
-        label: s.title,
-        href: `/#${s.id}`,
-        description: s.description,
-        action: { label: "Enquire", href: enquiryHref(s.interest) },
-      })),
-      { id: "services-start", label: "Start a project", href: "/#contact", description: "Tell me about your project." },
-    ],
+    href: "/services",
+    match: (p) => p === "/services",
+    discoverTitle: "Disciplines",
+    description: "Film, brand, digital and AI: four disciplines, shown through real work.",
+    image: (() => {
+      const v = SERVICES[0].visual;
+      return { src: v.src, srcSmall: v.srcSmall, width: v.width, smallWidth: v.smallWidth, alt: v.alt, focus: v.focus };
+    })(),
+    children: SERVICES.map((s) => ({
+      id: `services-${s.id}`,
+      number: s.number,
+      label: s.title,
+      href: `/services#${s.id}`,
+      description: s.proposition,
+      image: { src: s.visual.src, srcSmall: s.visual.srcSmall, width: s.visual.width, smallWidth: s.visual.smallWidth, alt: s.visual.alt, focus: s.visual.focus },
+      action: { label: "Enquire", href: enquiryHref(s.interest) },
+    })),
   },
   {
     id: "the-index",

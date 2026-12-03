@@ -29,6 +29,13 @@
 - [Ōsaka Six](https://ahebrides.co.uk/portfolio#osaka-six): ARTTEESHOW. collection featuring original artwork by Kazuhiro Miyagawa.
 - [ERASED](https://ahebrides.co.uk/portfolio#erased): ARTTEESHOW. × Kazuhiro Miyagawa. A 360GSM snow-washed sweatshirt carrying Kazu's collage (one of the six ŌSAKA SIX works), limited to 25 pieces and released on 3 October 2026, with a short fashion film, a motion lookbook, a Tapstitch competition submission (a submission only, not an award) and an editorial campaign.
 
+## Services
+- [Services](https://ahebrides.co.uk/services): four disciplines, each shown through real work.
+- [Film & Creative Production](https://ahebrides.co.uk/services#creative-production): AI-assisted filmmaking, fashion films, cinematic adverts, motion lookbooks, social content and original narrative development.
+- [Brand & Art Direction](https://ahebrides.co.uk/services#brand-art-direction): visual identity, editorial imagery, product visualisation, campaign concepts and artist-led collaborations. Artists' original artwork is credited and distinguished from AI-assisted campaign imagery.
+- [Digital Experiences](https://ahebrides.co.uk/services#digital-experiences): website design and development, Shopify e-commerce (the live ARTTEESHOW. store) and interactive interfaces.
+- [AI Solutions & Consultancy](https://ahebrides.co.uk/services#ai-solutions): product search, assistant prototypes, AI-assisted workflows, creative production systems and practical integration. Offered as consultancy and prototype engagements; no public commercial deployment is claimed.
+
 ## Published Case Studies
 - [Case Study 001: ARTTEESHOW.](https://ahebrides.co.uk/case-study/artteeshow): Building a story-first wearable art brand in the Outer Hebrides, combining AI campaign production, packaging, and Shopify e-commerce.
 - [Case Study 002: Dè Tha Dol?](https://ahebrides.co.uk/case-study/de-tha-dol): From a T-shirt to a conversation. Expanding ARTTEESHOW.'s best-selling Scottish Gaelic tee into a participatory cultural campaign through Claude Code, Google Antigravity, Lovable, merged Shopify Liquid, and four motion.so design passes.

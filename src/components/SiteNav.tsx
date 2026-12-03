@@ -90,10 +90,10 @@ const SiteNav = ({ variant = "bar" }: SiteNavProps) => {
         Skip to content
       </a>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-[background-color,border-color] duration-300 border-b ${
+        className={`fixed top-0 inset-x-0 z-40 transition-[background-color] duration-300 ${
           solid
-            ? "bg-background/90 backdrop-blur-md border-border/60"
-            : "bg-gradient-to-b from-black/60 via-black/25 to-transparent border-transparent"
+            ? "bg-background/90 backdrop-blur-md"
+            : "bg-gradient-to-b from-black/60 via-black/25 to-transparent"
         }`}
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >

@@ -1,7 +1,34 @@
 import { Link } from "react-router-dom";
-import arttee1 from "@/assets/artteeshow-1.jpeg";
-import arttee2 from "@/assets/artteeshow-2.jpg";
-import arttee3 from "@/assets/artteeshow-3.jpg";
+import atsWhiteTee from "@/assets/ats-white-tee.jpg";
+import atsHero from "@/assets/ats-hero.jpg";
+import storefront from "@/assets/services/storefront-product-desktop.jpg";
+import storefrontSm from "@/assets/services/storefront-product-desktop-sm.jpg";
+import { JustifiedRow } from "@/components/portfolio/FeatureLayout";
+
+/** Case Study 001 covers the whole brand: identity, the live store and the creative output. */
+const CASE_001_VISUALS = [
+  {
+    src: atsWhiteTee,
+    alt: "White heavyweight ARTTEESHOW. logo tee photographed against frosted glass",
+    ratio: "571/1024",
+    caption: "The brand",
+  },
+  {
+    src: storefront,
+    srcSmall: storefrontSm,
+    width: 1440,
+    smallWidth: 800,
+    alt: "The live ARTTEESHOW. Shopify store: AILLEURS. product page with edition details, options and add to bag",
+    ratio: "16/10",
+    caption: "The digital experience · artteeshow.com",
+  },
+  {
+    src: atsHero,
+    alt: "Model in a white Heavy Duty tee with a black heart print, leaning on a painted van lettered HEAVY DUTY",
+    ratio: "16/9",
+    caption: "The creative output · Heavy Duty Remaster",
+  },
+];
 import dtdModel from "@/assets/dtd/model-tee.jpg";
 import dtdHero from "@/assets/dtd/hero-poster.jpg";
 import dtdFlatlay from "@/assets/dtd/product-flatlay.jpg";
@@ -23,13 +50,13 @@ const CaseStudiesSection = () => {
             ARTTEESHOW.
           </h3>
           <p className="text-foreground/70 font-light text-lg max-w-2xl mb-10 leading-relaxed">
-            Building a wearable art brand in the Outer Hebrides using AI to produce world-class visuals for a fraction of the cost.
+            Building an independent artist-led streetwear brand from the Outer Hebrides. From visual identity and
+            cinematic campaigns to a complete Shopify e-commerce experience, ARTTEESHOW. demonstrates how creative
+            direction, technology and commerce can work together.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <img src={arttee1} alt="ARTTEESHOW. campaign, model in store" className="w-full aspect-[3/4] object-cover" loading="lazy" />
-            <img src={arttee2} alt="ARTTEESHOW. campaign, baroque editorial" className="w-full aspect-[3/4] object-cover" loading="lazy" />
-            <img src={arttee3} alt="ARTTEESHOW. campaign, flat lay" className="w-full aspect-[3/4] object-cover" loading="lazy" />
+          <div className="mb-8">
+            <JustifiedRow media={CASE_001_VISUALS} />
           </div>
 
           <Link

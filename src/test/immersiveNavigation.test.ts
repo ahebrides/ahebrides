@@ -35,9 +35,12 @@ describe("Navigation registry", () => {
     expect(PORTFOLIO_NAV.find((p) => p.id === "npcs")?.note).toBe("In production");
   });
 
-  it("reuses the motion catalogue", () => {
+  it("reuses the motion catalogue, with series grouped", () => {
     const motion = SITE_NAVIGATION.find((d) => d.id === "motion")!;
-    expect(motion.children?.length).toBe(MOTION_FILMS.length);
+    const all = allNavNodes(motion.children);
+    for (const film of MOTION_FILMS) expect(all.some((n) => n.href === `/motion#${film.id}`), film.id).toBe(true);
+    expect(motion.children?.map((c) => c.id)).toContain("motion-heavy-duty-series");
+    expect(motion.children?.map((c) => c.id)).toContain("motion-osaka-six-series");
   });
 
   it("uses unique, stable identifiers", () => {
@@ -61,7 +64,7 @@ describe("Navigation registry", () => {
 
 describe("Header and THE INDEX. holding page", () => {
   it("renders a labelled MENU control and quick links in every prerendered page", () => {
-    for (const file of ["index.html", "about.html", "portfolio.html", "motion.html", "the-index.html", "case-study/artteeshow.html", "case-study/de-tha-dol.html"]) {
+    for (const file of ["index.html", "about.html", "portfolio.html", "services.html", "motion.html", "the-index.html", "case-study/artteeshow.html", "case-study/de-tha-dol.html"]) {
       const html = read(file);
       expect(html, file).toMatch(/aria-label="Menu: explore the studio"[^>]*>Menu/);
       expect(html, file).toContain('aria-haspopup="dialog"');

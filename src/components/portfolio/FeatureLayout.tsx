@@ -19,7 +19,7 @@ const ratioOf = (img: PortfolioImage) => {
  */
 const MAX_ROW_HEIGHT = 720;
 
-const JustifiedRow = ({ media, stackOnMobile = true }: { media: PortfolioImage[]; stackOnMobile?: boolean }) => {
+export const JustifiedRow = ({ media, stackOnMobile = true }: { media: PortfolioImage[]; stackOnMobile?: boolean }) => {
   // Cap the row width so tall portrait rows never exceed ~720px in height.
   const totalRatio = media.reduce((sum, img) => sum + ratioOf(img), 0);
   return (

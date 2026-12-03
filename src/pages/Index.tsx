@@ -20,8 +20,8 @@ const Index = () => {
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
         <div className="fade-in-section"><ContradictionSection /></div>
-        <div className="fade-in-section"><SelectedWorkSection /></div>
         <div className="fade-in-section"><ServicesSection /></div>
+        <div className="fade-in-section"><SelectedWorkSection /></div>
         <div className="fade-in-section"><CaseStudiesSection /></div>
         <div className="fade-in-section"><StudioSection /></div>
         <div className="fade-in-section" data-index-avoid><ContactSection /></div>

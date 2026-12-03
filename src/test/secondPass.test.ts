@@ -19,6 +19,7 @@ const PAGES: Record<string, string> = {
   "/case-study/artteeshow": "case-study/artteeshow.html",
   "/case-study/de-tha-dol": "case-study/de-tha-dol.html",
   "/the-index": "the-index.html",
+  "/services": "services.html",
 };
 
 describe("Second pass: portfolio order and content", () => {
@@ -92,7 +93,7 @@ describe("Second pass: portfolio order and content", () => {
     const ids = MOTION_FILMS.map((f) => f.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const film of MOTION_FILMS) {
-      expect(film.watchUrl).toMatch(/^https:\/\/www\.instagram\.com\/art_tee_show\/reel\/[A-Za-z0-9_-]+\/$/);
+      expect(film.watchUrl).toMatch(/^https:\/\/www\.instagram\.com\/(art_tee_show|_laurentb)\/reel\/[A-Za-z0-9_-]+\/$/);
     }
   });
 
@@ -112,8 +113,8 @@ describe("Second pass: homepage", () => {
       expect(html).toContain(`href="/portfolio#${slug}"`);
     }
     expect(html).toContain("VIEW THE PORTFOLIO.");
-    // Selected Work sits between the Contradiction and Services sections.
-    expect(html.indexOf('id="selected-work"')).toBeLessThan(html.indexOf('id="services"'));
+    // Selected Work now follows Services.
+    expect(html.indexOf('id="services"')).toBeLessThan(html.indexOf('id="selected-work"'));
   });
 
   it("ships the updated Studio section", () => {

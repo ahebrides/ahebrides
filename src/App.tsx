@@ -10,6 +10,7 @@ import CaseStudyDeThaDol from "./pages/CaseStudyDeThaDol";
 import About from "./pages/About";
 import Portfolio from "./pages/Portfolio";
 import Motion from "./pages/Motion";
+import Services from "./pages/Services";
 import TheIndex from "./pages/TheIndex";
 import NotFound from "./pages/NotFound";
 
@@ -22,6 +23,7 @@ export const AppRoutes = () => (
       <Route path="/" element={<Index />} />
       <Route path="/about" element={<About />} />
       <Route path="/portfolio" element={<Portfolio />} />
+      <Route path="/services" element={<Services />} />
       <Route path="/motion" element={<Motion />} />
       <Route path="/the-index" element={<TheIndex />} />
       <Route path="/case-study/artteeshow" element={<CaseStudyArtteeshow />} />

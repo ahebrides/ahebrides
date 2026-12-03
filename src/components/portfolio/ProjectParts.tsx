@@ -56,6 +56,7 @@ export const MediaFrame = ({
  * chooses to watch. Vertical films stay vertical.
  */
 export const FilmPoster = ({ film, className }: { film: PortfolioFilm; className?: string }) => {
+  if (!film.poster) return null;
   const vertical = film.orientation === "vertical";
   return (
     <figure className={className ?? (vertical ? "w-full max-w-[320px]" : "w-full")}>

@@ -15,6 +15,9 @@ import atsWhiteTee from "@/assets/ats-white-tee.jpg";
 import atsRain from "@/assets/ats-rain.jpg";
 import atsPack1 from "@/assets/ats-pack-1.jpg";
 import atsPack2 from "@/assets/ats-pack-2.jpg";
+import storefrontDesktop from "@/assets/services/storefront-product-desktop.jpg";
+import storefrontMobile from "@/assets/services/storefront-product-mobile.jpg";
+import { JustifiedRow } from "@/components/portfolio/FeatureLayout";
 
 const CaseStudyArtteeshow = () => {
   const containerRef = useFadeIn();
@@ -191,6 +194,31 @@ const CaseStudyArtteeshow = () => {
                 className="w-full aspect-[3/4] object-cover"
                 loading="lazy"
               />
+            </div>
+
+            {/* The store itself: the digital half of the experience. */}
+            <div className="mt-16 md:mt-20">
+              <p className="text-muted-foreground font-light mb-8 max-w-xl">
+                Online, the same care runs through the Shopify store: editorial product pages that name the artist,
+                state the edition and show the garment as it is.
+              </p>
+              <JustifiedRow
+                media={[
+                  {
+                    src: storefrontDesktop,
+                    alt: "The live ARTTEESHOW. store: AILLEURS. product page on desktop, with edition details, colour and size options and add to bag",
+                    ratio: "16/10",
+                  },
+                  {
+                    src: storefrontMobile,
+                    alt: "The same AILLEURS. product page on mobile",
+                    ratio: "780/1688",
+                  },
+                ]}
+              />
+              <p className="text-xs font-mono text-muted-foreground/70 mt-3">
+                artteeshow.com, December 2026: a later release shown on the same store, desktop and mobile.
+              </p>
             </div>
           </div>
         </section>

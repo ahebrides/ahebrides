@@ -33,12 +33,38 @@ interface Props {
   compact?: boolean;
 }
 
+/** "50% 30%" → [0.5, 0.3] (CSS object-position, percentages only). */
+const parseFocus = (focus?: string): [number, number] => {
+  const m = focus?.match(/([\d.]+)%\s+([\d.]+)%/);
+  return m ? [Number(m[1]) / 100, Number(m[2]) / 100] : [0.5, 0.5];
+};
+
 const CinematicPreview = ({ node, enhance, onNavigate, context, compact = false }: Props) => {
   const stageRef = useRef<PreviewStage | null>(null);
   const holder = useRef<HTMLDivElement>(null);
   const [webglReady, setWebglReady] = useState(false);
   const image = node.image;
-  const url = image ? image.srcSmall ?? image.src : undefined;
+  // Displayed size in device pixels decides the rendition: the small file only
+  // when it still covers the frame, otherwise the full-resolution original.
+  const [needPx, setNeedPx] = useState(1200);
+  useEffect(() => {
+    const el = holder.current?.parentElement;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => {
+      const r = el.getBoundingClientRect();
+      // A landscape image covering a tall frame is cropped at the sides, so its
+      // needed width can exceed the frame width (assume up to 16:9).
+      setNeedPx(Math.round(Math.max(r.width, (r.height * 16) / 9) * Math.min(window.devicePixelRatio || 1, 2)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const url = image
+    ? image.srcSmall && image.smallWidth && image.smallWidth >= needPx
+      ? image.srcSmall
+      : image.src
+    : undefined;
+  const focus = parseFocus(image?.focus);
 
   useEffect(() => {
     if (!enhance || !hasWebGL() || !holder.current) return;
@@ -50,7 +76,7 @@ const CinematicPreview = ({ node, enhance, onNavigate, context, compact = false 
           onReady: () => !cancelled && setWebglReady(true),
           onFail: () => !cancelled && setWebglReady(false),
         });
-        if (url) stageRef.current.show(url);
+        if (url) stageRef.current.show(url, focus);
       })
       .catch(() => setWebglReady(false));
     return () => {
@@ -64,7 +90,9 @@ const CinematicPreview = ({ node, enhance, onNavigate, context, compact = false 
   }, [enhance]);
 
   useEffect(() => {
-    if (url) stageRef.current?.show(url);
+    if (url) stageRef.current?.show(url, focus);
+    // focus is derived from the same image as url
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);
 
   const onPointerMove = (e: React.PointerEvent) => {
@@ -108,7 +136,6 @@ const CinematicPreview = ({ node, enhance, onNavigate, context, compact = false 
           aria-hidden="true"
           className={`absolute inset-0 transition-opacity duration-300 ${webglReady ? "opacity-100" : "opacity-0"}`}
         />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/70 to-transparent pointer-events-none" />
       </div>
 
       <div key={node.id} className={`explore-caption ${compact ? "pt-4" : "pt-6"}`} aria-live="polite">
